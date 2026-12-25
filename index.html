@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hospital Ops Desk</title>
+<meta name="claude:search" content="A demo hospital helpdesk where doctors and nurses report broken equipment, records system problems and computer or network faults by choosing the ward or office and the device there. The team assigns, tracks and closes each report, a downtime page guides wards when the system is off, and a gate page signs visitors, staff, contractors and equipment in and out and and lets inpatients sign out only with a stamped gate pass. Desktop app layout with a deep teal sidebar and a home screen; a fault reporting, ticketing and ICT helpdesk tool filled with sample data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1719);--ink:light-dark(#12262a,#e9f1f1);--soft:light-dark(#51666a,#a3b7b9);--line:light-dark(#cfdadb,#2c4145);--pan:light-dark(#eef4f3,#15262a);--head:light-dark(#0b4a55,#0a333b);--act:light-dark(#0b5f6d,#7fd0d9);--on:light-dark(#ffffff,#08262b);--bad:light-dark(#b8261b,#ff9587);--badb:light-dark(#fde7e3,#42201c);--mid:light-dark(#7a5200,#f3c765);--midb:light-dark(#fff0c9,#3b3014)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,'Segoe UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800}h3{font-size:18px;line-height:1.3}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg)}
+label,legend{font-weight:600;display:block;margin-bottom:5px;padding:0}small,.s{font-size:14px;color:var(--soft);font-weight:400}
+.b{min-height:44px;padding:9px 16px;border:1.5px solid var(--act);border-radius:8px;background:none;color:var(--act);font-weight:700;cursor:pointer}.b.p{background:var(--act);color:var(--on)}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+body{--page:light-dark(#eaf0ef,#0a1214);background:var(--page)}
+header{background:var(--head);color:#fff;padding:18px 14px}
+header h1{font-size:21px;line-height:1.15;font-weight:800}
+.brand{display:flex;gap:11px;align-items:center;padding-inline:6px}.brand svg{width:40px;height:40px;flex:none}
+#sub{color:#d3e6e8;font-size:14px;line-height:1.4;padding-inline:6px}#sub::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#8fb4b9;margin-right:7px}#sub.ok::before{background:#7be0a0}#sub.off::before{background:#ffb27a}
+nav{display:flex;gap:4px}
+nav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 12px;border:0;border-radius:9px;background:none;color:#dcebed;font-weight:600;cursor:pointer;text-align:left}
+nav button:hover{background:#ffffff17}nav button[aria-selected=true]{background:#fff;color:#0b4a55}
+nav svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bdg{margin-left:auto;background:#ffcf70;color:#3b2a00;border-radius:20px;padding:0 8px;font-size:14px;line-height:22px}
+#dn{background:var(--bad);color:light-dark(#fff,#2a0b07);font-weight:700;padding:10px 0}
+main.w{padding:26px clamp(16px,3vw,40px) 48px;max-width:1320px;margin:0;width:100%}
+form,aside,.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}#lock form,#m-d form{border:0;padding:0;background:none}
+@media(min-width:861px){body{display:grid;grid-template-columns:244px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}header{grid-row:1/3;grid-column:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;overflow:auto}nav{flex-direction:column}#sub{margin-top:auto}#dn,main{grid-column:2}main{grid-row:2}}
+@media(max-width:860px){nav{flex-wrap:wrap;margin-top:12px}nav button{padding:8px 10px;gap:7px;font-size:15px}#sub{margin-top:8px}}
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><rect x="12" y="11" width="24" height="28" rx="4" fill="#0b4a55"/><rect x="18" y="7" width="12" height="8" rx="3" fill="#ffcf70"/><path d="m17.500 27 4.500 4.500 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Hospital Ops Desk</h1></div>
+<nav role="tablist" aria-label="Sections">
+<button role="tab" id="t-home" aria-controls="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+<button role="tab" id="t-report" aria-controls="report" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Report a problem</span></button>
+<button role="tab" id="t-problems" aria-controls="problems" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span><b class="bdg" id="b-problems" hidden></b></button>
+<button role="tab" id="t-gate" aria-controls="gate" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M9 5v15M15 5v15M4 12h16"/></svg><span>Gate</span><b class="bdg" id="b-gate" hidden></b></button>
+<button role="tab" id="t-downtime" aria-controls="downtime" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7 7a7 7 0 1 0 10 0"/></svg><span>System is down</span></button>
+</nav>
+<p id="sub">Demo with sample data, saved only in this browser.</p>
+</header>
+<div id="dn" role="status" hidden><div class="w" id="dntext"></div></div>
+<main class="w">
+
+<style>
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}
+.quick button{display:grid;gap:3px;text-align:left;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;min-height:92px;align-content:center}.quick button:hover{border-color:var(--act)}.quick b{font-size:18px}.quick .m{background:var(--act);color:var(--on);border-color:var(--act)}.quick .m .s{color:inherit}
+</style>
+<section id="home" role="tabpanel" aria-labelledby="t-home">
+<h2 id="hello"></h2><p class="s" id="today"></p>
+<div class="quick">
+<button class="m" type="button" data-jump="report"><b>Report a problem</b><span class="s">Equipment, records system or computer</span></button>
+<button type="button" data-jump="gate:v"><b>Sign in a visitor</b><span class="s">At the gate</span></button>
+<button type="button" data-jump="gate:p"><b>Inpatient leaving</b><span class="s">Check the stamped gate pass</span></button>
+<button type="button" data-jump="downtime"><b>System is down</b><span class="s">Start the clock, use paper</span></button>
+</div>
+<div class="nums" id="h-nums"></div>
+<div class="card"><h3>Needs attention now</h3><ul class="gl" id="h-att"></ul></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+form{display:grid;gap:18px}fieldset{border:0;margin:0;padding:0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick label{margin:0;position:relative;border:1.5px solid var(--line);border-radius:8px;padding:11px 12px;cursor:pointer;line-height:1.25}
+.pick input{position:absolute;opacity:0;width:1px;min-height:0;height:1px}
+.pick label:has(:checked){border-color:var(--act);background:var(--pan);box-shadow:inset 0 0 0 1.5px var(--act)}
+.pick label:has(:focus-visible){outline:3px solid #f0a500}
+.pick small{display:block;margin-top:3px}
+#here .acts{margin-top:8px}#here .b{font-weight:600;border-color:var(--line);color:var(--ink);text-align:left}#here .b[aria-pressed=true]{border-color:var(--act);background:var(--pan);box-shadow:inset 0 0 0 1.5px var(--act)}
+.note{background:var(--badb);color:var(--bad);padding:12px 14px;border-radius:8px;font-weight:600}
+.dup{background:var(--midb);color:var(--mid);padding:14px;border-radius:8px}.dup .b{margin-top:10px;color:inherit;border-color:currentColor}
+aside li{padding:12px 0;border-top:1px solid var(--line)}aside ul{list-style:none;margin:14px 0 0;padding:0}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row,.pick{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="report" role="tabpanel" aria-labelledby="t-report" hidden><div class="two">
+<form id="f" autocomplete="off">
+<h2>What isn't working?</h2>
+<p class="note">Patient in danger? Get clinical help and backup equipment first, then report.</p>
+<fieldset><legend>Type of problem</legend><div class="pick">
+<label><input type="radio" name="type" id="ty-e" value="e" checked>Medical equipment<small>Monitors, pumps, beds</small></label>
+<label><input type="radio" name="type" id="ty-s" value="s">Records system<small>Login, claims, records</small></label>
+<label><input type="radio" name="type" id="ty-i" value="i">Computer or network<small>PCs, printers, internet</small></label>
+</div></fieldset>
+<div class="row">
+<div><label for="dept">Ward or office</label><select id="dept" required></select></div>
+<div><label for="item" id="iteml">Device name</label><input id="item" list="names" required maxlength="60"><datalist id="names"></datalist></div>
+</div>
+<div id="here" hidden><b id="hereh"></b><div class="acts" id="herel"></div></div>
+<div class="row">
+<div><label for="where">Which one? <small>Only if there are several</small></label><input id="where" maxlength="60" placeholder="For example: Bed 4"></div>
+<div><label for="issue">What is wrong?</label><select id="issue" required></select></div>
+</div>
+<div id="dup" class="dup" hidden></div>
+<fieldset><legend>Effect on patient care</legend><div class="pick">
+<label><input type="radio" name="urg" id="u3" value="3">Care has stopped<small>No backup available</small></label>
+<label><input type="radio" name="urg" id="u2" value="2" checked>Care is slower<small>Using a workaround</small></label>
+<label><input type="radio" name="urg" id="u1" value="1">Minor<small>Can wait</small></label>
+</div></fieldset>
+<div><label for="detail">More details <small>Optional. Never write a patient's name or number.</small></label><textarea id="detail" rows="3" maxlength="400"></textarea></div>
+<div class="row">
+<div><label for="by">Your name</label><input id="by" required maxlength="50"></div>
+<div><label for="role">Your role</label><select id="role"><option>Nurse<option>Doctor<option>Clinical officer<option>Lab staff<option>Pharmacy staff<option>Records staff<option>Other</select></div>
+</div>
+<div><button class="b p" type="submit">Send report</button></div>
+</form>
+<aside><h3 id="nowh"></h3><p class="s">Check here first. It may already be reported.</p><ul id="now"></ul></aside>
+</div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-block:18px 22px}
+.nums div{padding:14px 12px 14px 0}.nums b{display:block;font-size:34px;line-height:1.1;font-weight:800}.nums .hot b{color:var(--bad)}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;align-items:end}
+.tk{border-top:1px solid var(--line)}.tk summary{cursor:pointer;padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;list-style:none}.tk summary::-webkit-details-marker{display:none}
+.tk summary b{font-size:17px}.tag{border-radius:6px;padding:3px 9px;font-size:14px;font-weight:700;background:var(--pan);align-self:start;white-space:nowrap}.tag.u3{background:var(--badb);color:var(--bad)}.tag.u2{background:var(--midb);color:var(--mid)}
+.in{background:var(--pan);border-radius:10px;padding:16px;margin-bottom:16px;display:grid;gap:14px}.in ol{margin:0;padding-left:20px}.acts{display:flex;gap:8px;flex-wrap:wrap}
+.bars{display:grid;gap:9px;margin-top:14px}.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:15px}.bars i{display:block;height:20px;background:var(--act);border-radius:3px}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools>:first-child{grid-column:1/-1}}
+</style>
+<section id="problems" role="tabpanel" aria-labelledby="t-problems" hidden>
+<div class="head"><h2>All reported problems</h2><button class="b" id="copy" type="button">Copy summary for managers</button></div>
+<div class="nums" id="nums"></div>
+<div class="two"><div class="card">
+<div class="tools">
+<div><label for="q">Search</label><input id="q" type="search" placeholder="Device, ward or name"></div>
+<div><label for="fd">Ward or office</label><select id="fd"></select></div>
+<div><label for="ft">Type</label><select id="ft"><option value="">All<option value="e">Equipment<option value="s">Records system<option value="i">Computer</select></div>
+<div><label for="fs">Status</label><select id="fs"><option value="open">Not fixed<option value="Fixed">Fixed<option value="">All</select></div>
+</div><div id="list"></div></div>
+<aside><h3>Not fixed, by ward or office</h3><div class="bars" id="bars"></div><h3 style="margin-top:26px">Reported most often</h3><ul id="top"></ul></aside>
+</div></section>
+
+<style>
+.steps{margin:14px 0 0;padding:0;list-style:none}.steps label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-weight:500;padding:12px 0;margin:0;border-top:1px solid var(--line);cursor:pointer}.steps input{width:24px;min-height:0;height:24px;margin:0;accent-color:var(--act)}
+.dt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;margin-block:18px 28px}.dt .b{margin-top:14px}
+.cnt{width:100%;border-collapse:collapse;margin-top:12px}.cnt th,.cnt td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line)}.cnt input{max-width:92px}.left{font-weight:700}
+</style>
+<section id="downtime" role="tabpanel" aria-labelledby="t-downtime" hidden>
+<h2>When the records system or the internet is down</h2>
+<div class="dt"><h3 id="dth"></h3><p id="dtp" class="s"></p><button class="b p" id="dtb" type="button"></button></div>
+<div class="two"><div class="card">
+<h3>While it is down</h3><ul class="steps" id="s1"></ul>
+<h3 style="margin-top:30px">When it comes back</h3><ul class="steps" id="s2"></ul>
+<p class="s" style="margin-top:16px">Draft steps. Hospital management should review and approve them before anyone relies on them.</p>
+</div><aside><h3>Paper records to enter</h3><p class="s">Count them as you go, so none are forgotten.</p>
+<table class="cnt"><thead><tr><th>Ward or office</th><th>On paper</th><th>Entered</th><th>Left</th></tr></thead><tbody id="cnt"></tbody></table>
+<div style="margin-top:22px"><h3>Past downtime</h3><ul id="past" style="margin-top:8px"></ul></div></aside></div>
+</section>
+
+<style>
+.pick.g4{grid-template-columns:repeat(3,minmax(0,1fr))}#g-nums{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.gl{list-style:none;margin:6px 0 0;padding:0}.gl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.late{color:var(--bad);font-weight:700}#g-log{margin-top:30px}#g-log summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+@media(max-width:760px){.pick.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="gate" role="tabpanel" aria-labelledby="t-gate" hidden>
+<div class="head"><h2>Gate sign in and out</h2><button class="b" id="g-copy" type="button">Copy list of who is inside</button></div>
+<div class="nums" id="g-nums"></div>
+<div id="m-box" class="note" style="margin-bottom:26px" hidden><h3>Missing from a ward</h3><ul class="gl" id="m-list"></ul></div>
+<details class="card" id="m-d" style="margin-bottom:22px"><summary style="cursor:pointer;font-weight:700">For wards: tell the gate that an inpatient is missing</summary>
+<form id="mf" autocomplete="off" style="margin-top:14px"><div class="row"><div><label for="m-dept">Ward</label><select id="m-dept" required></select></div><div><label for="m-bed">Bed</label><input id="m-bed" maxlength="20" required></div></div>
+<div class="row"><div><label for="m-risk">How urgent?</label><select id="m-risk"><option value="1">High risk: very ill, confused or a child<option value="0">Other</select></div><div><label for="m-look">How to recognise them <small>Optional</small></label><input id="m-look" maxlength="100" placeholder="Age group, clothes, bandage"></div></div>
+<p class="s">Search the ward and toilets first. Do not write the patient's name or illness.</p><div><button class="b p" type="submit">Alert the gate</button></div></form></details>
+<div class="two">
+<form id="gf" autocomplete="off">
+<p class="note">Never stop an emergency patient or an ambulance to sign in. Let them through.</p>
+<fieldset><legend>Who or what is passing?</legend><div class="pick g4">
+<label><input type="radio" name="gt" id="gt-v" value="v" checked>Visitor<small>Coming in</small></label>
+<label><input type="radio" name="gt" id="gt-s" value="s">Staff<small>Coming in</small></label>
+<label><input type="radio" name="gt" id="gt-c" value="c">Contractor<small>Or supplier</small></label>
+<label><input type="radio" name="gt" id="gt-q" value="q">Equipment<small>Going out</small></label>
+<label><input type="radio" name="gt" id="gt-p" value="p">Inpatient<small>In, or out with a pass</small></label>
+<label><input type="radio" name="gt" id="gt-o" value="o">Outpatient<small>In and out</small></label>
+</div></fieldset>
+<div id="g-prow2" hidden><label for="g-dir">What is happening?</label><select id="g-dir"><option value="in">Coming in<option value="out">Leaving</select><p class="s" style="margin-top:8px" id="g-ptext"></p>
+<div id="g-outbox" style="margin-top:14px" hidden><p class="note" id="g-watch" style="margin-bottom:12px" hidden></p><div id="g-stampbox" style="display:grid;gap:14px"><div><label for="g-card">Gate card number <small>Leave empty if they never had one</small></label><input id="g-card" maxlength="12"></div><div><label for="g-pass">Is the printed gate pass stamped and correct?</label><select id="g-pass"><option value="">Choose…<option value="ok">Yes, it is stamped and matches the patient<option value="no">No pass, no stamp, or it does not match</select></div></div><p id="g-help" class="dup" style="margin-top:10px" hidden>Politely ask which ward or clinic they came from, and call it. Do not search, hold or argue with anyone. If they look unwell, get clinical help first.</p></div></div>
+<div class="row"><div><label for="g-name" id="g-namel">Full name</label><input id="g-name" required maxlength="60"></div>
+<div><label for="g-dept" id="g-deptl">Going to</label><select id="g-dept" required></select></div></div>
+<div class="row" id="g-qrow" hidden><div><label for="g-item">Equipment</label><input id="g-item" maxlength="80" placeholder="For example: Patient monitor, Bed 4"></div>
+<div><label for="g-ok">Approved by</label><input id="g-ok" maxlength="60" placeholder="Name of the person in charge"></div></div>
+<div class="row"><div><label for="g-why">Reason</label><select id="g-why" required></select></div>
+<div><label for="g-car">Vehicle number plate <small>Optional</small></label><input id="g-car" maxlength="12"></div></div>
+<div class="row" id="g-prow"><div><label for="g-badge">Badge number <small>Optional</small></label><input id="g-badge" maxlength="12"></div>
+<div><label for="g-bag">Items carried in <small>Optional</small></label><input id="g-bag" maxlength="80" placeholder="For example: laptop, toolbox"></div></div>
+<p class="s">Do not write why a patient is being treated. Check IDs by eye; this page does not store ID numbers.</p>
+<div><button class="b p" type="submit" id="g-go">Sign in</button></div>
+</form>
+<aside><h3 id="g-inh"></h3><label for="g-q" style="margin-top:12px">Find someone to sign out</label><input id="g-q" type="search" placeholder="Name, card, badge or ward"><ul class="gl" id="g-in"></ul>
+<div id="g-pbox" hidden><h3 style="margin-top:26px">No stamped pass or card</h3><ul class="gl" id="g-pp"></ul></div>
+<h3 style="margin-top:26px">Equipment outside</h3><ul class="gl" id="g-out"></ul></aside>
+</div>
+<details id="g-log"><summary>Completed gate records</summary><ul class="gl" id="g-done"></ul></details>
+</section>
+</main>
+
+<style>
+#toast{position:fixed;inset:auto 16px 16px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;display:flex;gap:14px;justify-content:space-between;align-items:center;font-weight:600}#toast button{background:none;border:0;color:inherit;text-decoration:underline;font-weight:800;min-height:44px;cursor:pointer}
+</style>
+<div id="lock" hidden style="position:fixed;inset:0;background:var(--bg);z-index:9;display:grid;place-items:center;padding:20px"><form id="lf" style="width:min(360px,100%)"><h2>Enter the access code</h2><p class="s">Ask the person who looks after this system.</p><div><label for="code">Access code</label><input id="code" inputmode="numeric" autocomplete="off" required></div><p id="lerr" class="late" role="alert"></p><div><button class="b p" type="submit">Open</button></div></form></div>
+<div id="toast" role="status" hidden><span id="tm"></span><button id="undo" type="button">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5,K='ops-desk-1',KD='ops-draft-1';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=['Emergency','Outpatient','Maternity','Newborn unit','Children\'s ward','Theatre','Laboratory','Pharmacy','Radiology','Records','Administration office','Accounts office'];
+const E={'Emergency':['Patient monitor|Bed 1','Patient monitor|Bed 4','Suction machine|'],'Outpatient':['Blood pressure machine|Room 1','Blood pressure machine|Room 2','Weighing scale|'],'Maternity':['Ultrasound machine|','Infusion pump|Bed 2'],'Newborn unit':['Oxygen concentrator|Room 1','Oxygen concentrator|Room 2','Incubator|'],"Children's ward":['Infusion pump|Bed 3','Pulse oximeter|'],'Theatre':['Suction machine|','Autoclave|'],'Radiology':['X-ray machine|','Ultrasound machine|']};
+const C={'Outpatient':['Printer|Reception','Fingerprint reader|Desk 1'],'Laboratory':['Internet connection|','Printer|'],'Pharmacy':['Desktop computer|','Printer|'],'Records':['Desktop computer|Desk 1','Desktop computer|Desk 2'],'Administration office':['Desktop computer|','Printer|'],'Accounts office':['Desktop computer|','Printer|']};
+const T={e:['Medical equipment','Device name',['Patient monitor','Infusion pump','Oxygen concentrator','Suction machine','Incubator','Ultrasound machine','X-ray machine','Blood pressure machine','Weighing scale','Pulse oximeter','Autoclave','Hospital bed'],['Does not switch on','Gives wrong readings','Alarm or error message','Broken or missing part','Battery not holding charge','Other']],
+s:['Records system','Part of the system',['Login','Patient registration','Fingerprint check','Consultation notes','Lab requests','Lab results','Pharmacy','Billing','Insurance claims','Whole system'],['Cannot log in','Very slow','Page or form error','Record not found','Cannot save','Completely down','Other']],
+i:['Computer or network','Device name',['Desktop computer','Laptop','Tablet','Printer','Fingerprint reader','Internet connection','Telephone'],['Does not switch on','Not connected','Very slow','Will not print','Broken or missing part','Other']]};
+const U={3:'Care stopped',2:'Care slower',1:'Minor'},ST=['New','In progress','Waiting for parts','Fixed'];
+const S1=['Tell the ward in charge and report it on this page.','Check whether other departments are affected, so ICT knows how wide it is.','Move to the approved paper forms. Write date, time, and your name on each one.','Use two identifiers for every patient, as you normally do.','Send lab and pharmacy requests on paper, and phone urgent results.','Keep all paper forms in one marked folder per department.'];
+const S2=['Confirm with ICT that the system is stable before you start entering records.','Enter urgent and admitted patients first.','Use the time care was given, not the time you typed it.','Have a second person check medicines, allergies and results.','Record every form as entered in the table, until none are left.','File the paper forms as hospital policy requires.'];
+const now=Date.now(),mk=(id,type,item,where,dept,issue,urg,by,h,st,who,more,fh)=>({id,type,item,where,dept,issue,urg,detail:'',by,at:now-h*H,st,who,more,fixed:fh==null?null:now-fh*H,log:[[now-h*H,'Reported by '+by]].concat(who?[[now-(h*.8)*H,'Given to '+who]]:[],fh==null?[]:[[now-fh*H,'Marked as fixed']])});
+const seed=()=>({n:1010,t:[
+mk(1009,'s','Insurance claims','','Records','Page or form error',2,'Sample: Joy, Records staff',1.2,'New','',3),
+mk(1008,'e','Oxygen concentrator','Room 2','Newborn unit','Alarm or error message',3,'Sample: Ann, Nurse',2.5,'In progress','Biomedical team',1),
+mk(1007,'i','Printer','Reception','Outpatient','Will not print',1,'Sample: Peter, Nurse',7,'New','',0),
+mk(1006,'e','Patient monitor','Bed 4','Emergency','Gives wrong readings',2,'Sample: Brian, Doctor',26,'Waiting for parts','Biomedical team',1),
+mk(1005,'i','Fingerprint reader','Desk 1','Outpatient','Not connected',2,'Sample: Mary, Nurse',30,'In progress','ICT office',2),
+mk(1004,'e','Suction machine','','Theatre','Does not switch on',2,'Sample: Ali, Nurse',52,'Fixed','Biomedical team',0,40),
+mk(1003,'s','Login','','Maternity','Cannot log in',2,'Sample: Ruth, Nurse',75,'Fixed','ICT office',1,71),
+mk(1002,'i','Internet connection','','Laboratory','Very slow',2,'Sample: Sam, Lab staff',98,'Fixed','ICT office',4,92)],
+d:{on:null,ck:{},c:{},past:[[now-98*H,now-95.5*H]]}});
+const NET=!!window.OPS_SERVER,KB=K+'-base',blank=()=>({n:1001,t:[],d:{on:null,ck:{},c:{},past:[]},g:[],gn:1,m:[]});
+let S=NET?blank():seed(),base=NET?JSON.stringify(blank()):'',back=null,open=new Set(),tab='home',tt;
+try{const v=JSON.parse(localStorage.getItem(K));if(v&&v.t&&v.d)S=v}catch{}
+const G={v:['Visitor',['Visiting a patient','Meeting','Collecting documents','Other']],s:['Staff',['Starting shift','Meeting or training','Other']],c:['Contractor',['Delivery','Repair or maintenance','Cleaning or waste','Other']],q:['Equipment',['Repair','Calibration','Lent to another hospital','Disposal','Other']],p:['Inpatient',['Admission','Referred here','Returning from leave','Other'],['Discharged','Baby going home','Referred to another hospital','Temporary leave','Other']],o:['Outpatient',['Clinic visit','Emergency','Tests or X-ray','Collecting medicine','Other'],['Says the visit is finished','Other']]},LATE={v:3,s:14,c:8,q:168,p:1/0,o:8};
+const gseed=()=>[['v','Sample: Grace N.','Maternity','Visiting a patient',.7,'','14',''],['v','Sample: Daniel O.','Children\'s ward','Visiting a patient',4.2,'','09',''],['c','Sample: Medical gas supplier','Newborn unit','Delivery',1.1,'KDA 000A','C2','Oxygen cylinders'],['s','Sample: Faith K.','Laboratory','Starting shift',3.4,'','',''],['q','Sample: Biomedical technician','Emergency','Repair',50,'','','',null,'Blood pressure machine','Sample: Ward in charge'],['v','Sample: John M.','Accounts office','Meeting',6,'','11','',5]].map((x,i)=>({id:i+1,t:x[0],name:x[1],dept:x[2],why:x[3],at:now-x[4]*H,car:x[5],badge:x[6],bag:x[7],end:x[8]?now-x[8]*H:null,item:x[9]||'',ok:x[10]||''}));
+if(!Array.isArray(S.g)){S.g=gseed().concat([{id:7,t:'o',card:'31',name:'Card 31',dept:'Outpatient',why:'Clinic visit',at:now-1.6*H,end:null},{id:8,t:'p',card:'18',name:'Card 18',dept:'Maternity',why:'Admission',at:now-41*H,end:null}]);S.gn=20}if(!Array.isArray(S.m))S.m=[];for(const c of['t','g','m'])for(const x of S[c])x.u||=c+x.id;const PT=x=>x.t==='p'||x.t==='o';
+if(NET)try{base=localStorage.getItem(KB)||base}catch{}
+const uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const tag=()=>{for(const c of['t','g','m'])S[c].forEach(x=>x.u||=uid())};
+// What changed between two states, one entry per record, so two computers never overwrite each other's work.
+function diff(A,B){const o=[],put=(c,u,rec)=>o.push({c,u,rec}),j=JSON.stringify;
+for(const c of['t','g','m']){const a=new Map(A[c].map(x=>[x.u,x])),b=new Map(B[c].map(x=>[x.u,x]));for(const[u,x]of b)if(j(a.get(u))!==j(x))put(c,u,x);for(const u of a.keys())if(!b.has(u))put(c,u,null)}
+for(const c of['ck','c'])for(const k of new Set([...Object.keys(A.d[c]),...Object.keys(B.d[c])]))if(j(A.d[c][k])!==j(B.d[c][k]))put(c,k,B.d[c][k]??null);
+for(const k of['on','past'])if(j(A.d[k])!==j(B.d[k]))put('d',k,B.d[k]);return JSON.parse(j(o))}
+function apply(X,ops){for(const{c,u,rec}of ops){if(c==='d')X.d[u]=rec;else if(c==='ck'||c==='c'){if(rec===null)delete X.d[c][u];else X.d[c][u]=rec}else{const i=X[c].findIndex(x=>x.u===u);if(rec===null){if(i>=0)X[c].splice(i,1)}else if(i>=0)X[c][i]=rec;else X[c].push(rec)}}
+X.n=Math.max(X.n,...X.t.map(x=>x.id+1));X.gn=Math.max(X.gn,...X.g.concat(X.m).map(x=>x.id+1));return X}
+const save=()=>{tag();try{localStorage.setItem(K,JSON.stringify(S));if(NET)localStorage.setItem(KB,base)}catch{}if(NET)sync()};
+const dur=m=>{const h=m/H;return h<1?Math.max(1,Math.round(m/6e4))+' min':h<48?Math.round(h)+' h':Math.round(h/24)+' days'};
+const when=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const say=(m,u)=>{$('tm').textContent=m;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)};
+const act=(m,fn)=>{tag();const a=JSON.parse(JSON.stringify(S));fn();tag();back=diff(S,a);save();draw();say(m,true)};
+const live=()=>S.t.filter(t=>t.st!=='Fixed').sort((a,b)=>b.urg-a.urg||a.at-b.at);
+const name=t=>esc(t.item)+(t.where?', '+esc(t.where):'');
+const type=()=>document.querySelector('[name=type]:checked').value;
+const opts=(a,s)=>a.map(x=>`<option${x===s?' selected':''}>${esc(x)}</option>`).join('');
+$('dept').innerHTML='<option value="">Choose…</option>'+opts(D);$('fd').innerHTML='<option value="">All</option>'+opts(D);
+function setType(){const t=T[type()];$('iteml').textContent=t[1];$('names').innerHTML=t[2].map(x=>`<option value="${esc(x)}">`).join('');$('issue').innerHTML='<option value="">Choose…</option>'+opts(t[3]);$('item').placeholder='Type a name, for example: '+t[2][0]}
+function drawHere(){const d=$('dept').value,t=type(),a=d&&t!=='s'?[...new Set([...((t==='e'?E:C)[d]||[]),...S.t.filter(x=>x.dept===d&&x.type===t).map(x=>x.item+'|'+x.where)])]:[];
+$('here').hidden=!a.length;$('hereh').textContent=(t==='e'?'Equipment':'Computers and network')+' in '+d;
+$('herel').innerHTML=a.map(x=>{const[n,w]=x.split('|');return`<button class="b" type="button" data-n="${esc(n)}" data-w="${esc(w)}" aria-pressed="${n===$('item').value&&w===$('where').value}">${esc(n)}${w?', '+esc(w):''}</button>`}).join('')}
+async function clip(x){if(navigator.clipboard)return navigator.clipboard.writeText(x);const a=document.createElement('textarea');a.value=x;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw 0}
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+function dup(){const i=norm($('item').value),d=$('dept').value,w=norm($('where').value);
+const m=i.length>2&&d&&live().find(t=>t.dept===d&&t.type===type()&&(norm(t.item).includes(i)||i.includes(norm(t.item)))&&(!w||!t.where||norm(t.where)===w));
+$('dup').hidden=!m;if(m)$('dup').innerHTML=`<b>This may already be reported.</b><br>${name(m)}: ${esc(m.issue).toLowerCase()}. ${esc(m.st)}, reported ${dur(Date.now()-m.at)} ago.<br><button class="b" type="button" data-more="${m.id}">Same problem, add me to it</button>`}
+function drawNow(){const l=live();$('nowh').textContent=l.length?l.length+' problems not fixed yet':'Nothing is waiting to be fixed';
+$('now').innerHTML=l.slice(0,5).map(t=>`<li><b>${esc(t.dept)}: ${name(t)}</b><br>${esc(t.issue)}<br><span class="tag u${t.urg}">${U[t.urg]}</span> <span class="s">${esc(t.st)}</span></li>`).join('')}
+function drawList(){const q=norm($('q').value),ft=$('ft').value,fd=$('fd').value,fs=$('fs').value;
+const l=S.t.filter(t=>(!fd||t.dept===fd)&&(!ft||t.type===ft)&&(!fs||(fs==='open'?t.st!=='Fixed':t.st==='Fixed'))&&(!q||norm([t.item,t.where,t.dept,t.issue,t.by,t.who,t.id].join(' ')).includes(q))).sort((a,b)=>(a.st==='Fixed')-(b.st==='Fixed')||b.urg-a.urg||a.at-b.at);
+$('list').innerHTML=l.map(t=>`<details class="tk" data-id="${t.id}"${open.has(t.id)?' open':''}><summary><b>${esc(t.dept)}: ${name(t)}</b><span class="tag ${t.st==='Fixed'?'':'u'+t.urg}">${t.st==='Fixed'?'Fixed':U[t.urg]}</span><span>${esc(t.issue)}</span><span class="s">${t.st==='Fixed'?'took '+dur(t.fixed-t.at):dur(Date.now()-t.at)}</span><span class="s">${esc(t.st)}${t.who?', '+esc(t.who):', not assigned'}${t.more?`, ${t.more} more affected`:''}</span></summary>
+<div class="in">${t.detail?`<p>${esc(t.detail)}</p>`:''}<div class="row"><div><label for="st${t.id}">Status</label><select id="st${t.id}" data-st>${opts(ST,t.st)}</select></div><div><label for="wh${t.id}">Given to</label><input id="wh${t.id}" data-who value="${esc(t.who)}" placeholder="Person or team" maxlength="50"></div></div>
+<div><label for="nt${t.id}">Add a note</label><input id="nt${t.id}" data-note maxlength="200" placeholder="For example: spare part ordered"></div>
+<div class="acts"><button class="b p" type="button" data-save>Save update</button><button class="b" type="button" data-del>Delete</button></div>
+<div><b>Report ${t.id}</b><ol>${t.log.map(x=>`<li>${when(x[0])}: ${esc(x[1])}</li>`).join('')}</ol></div></div></details>`).join('')||'<p style="padding:24px 0">No problems match. Change the search or filters.</p>'}
+function stats(){const l=live(),f=S.t.filter(t=>t.fixed).map(t=>t.fixed-t.at).sort((a,b)=>a-b),m=f.length?(f[(f.length-1)>>1]+f[f.length>>1])/2:0;return{l,stop:l.filter(t=>t.urg===3).length,un:l.filter(t=>!t.who).length,fix:f.length?dur(m):'–'}}
+const tally=(a,k)=>Object.entries(a.reduce((o,t)=>(o[k(t)]=(o[k(t)]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]);
+function drawStats(){const s=stats();$('nums').innerHTML=[[s.l.length,'Not fixed'],[s.stop,'Care stopped',s.stop],[s.un,'Not assigned'],[s.fix,'Typical time to fix']].map(x=>`<div class="${x[2]?'hot':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+const b=tally(s.l,t=>t.dept),mx=b[0]?.[1]||1;$('bars').innerHTML=b.map(x=>`<div><span>${esc(x[0])}</span><i style="width:${x[1]/mx*100}%"></i><b>${x[1]}</b></div>`).join('')||'<p>None</p>';
+const c={};S.t.forEach(t=>{const k=t.dept+': '+t.item;c[k]=(c[k]||0)+1+t.more});$('top').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>`<li><b>${esc(x[0])}</b>: ${x[1]} ${x[1]===1?'person':'people'}</li>`).join('')}
+function left(){return Object.values(S.d.c).reduce((n,x)=>n+Math.max(0,x[0]-x[1]),0)}
+function drawDown(){const d=S.d,on=d.on,n=left();$('dn').hidden=!on;if(on)$('dntext').textContent='Records system marked as down since '+when(on)+' ('+dur(Date.now()-on)+'). Use the paper forms.';
+$('dth').textContent=on?'System is down: '+dur(Date.now()-on):'System is working';$('dtp').textContent=on?'Started '+when(on)+'.':n?n+' paper records still need to be entered.':'Start the clock when the system stops, so managers can see how long it lasted.';$('dtb').textContent=on?'System is back':'Mark system as down';
+for(const[k,a]of[['s1',S1],['s2',S2]])$(k).innerHTML=a.map((x,i)=>`<li><label><input type="checkbox" id="${k}-${i}" data-ck="${k}-${i}"${d.ck[k+'-'+i]?' checked':''}><span>${x}</span></label></li>`).join('');
+$('cnt').innerHTML=D.map((x,i)=>{const c=d.c[x]||[0,0];return`<tr><td>${esc(x)}</td><td><input type="number" min="0" id="c0-${i}" data-c="${i}-0" value="${c[0]}" aria-label="${esc(x)}: on paper"></td><td><input type="number" min="0" id="c1-${i}" data-c="${i}-1" value="${c[1]}" aria-label="${esc(x)}: entered"></td><td class="left" id="l${i}">${Math.max(0,c[0]-c[1])}</td></tr>`}).join('');
+$('past').innerHTML=d.past.slice().reverse().map(p=>`<li>${when(p[0])}: ${dur(p[1]-p[0])}</li>`).join('')||'<li>None recorded</li>'}
+function draw(){drawNow();drawList();drawStats();drawDown();dup();drawHere();drawGate();drawHome()}
+function go(t){tab=t;for(const x of['home','report','problems','downtime','gate']){$(x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',x===t)}}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{go(b.id.slice(2));history.replaceState(null,'','#'+b.id.slice(2))});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^(home|report|problems|downtime|gate)$/.test(h))go(h)});
+const gtype=()=>document.querySelector('[name=gt]:checked').value,GF=['g-name','g-dept','g-item','g-ok','g-why','g-car','g-badge','g-bag','g-dir','g-card','g-pass'];
+function setGate(){const t=gtype(),q=t==='q',ot=t==='o',pt=ot||t==='p',out=pt&&$('g-dir').value==='out',bad=out&&(ot||$('g-pass').value==='no');
+const o=$('g-dir').options;o[0].text=ot?'Coming in':'Coming in, or being admitted';o[1].text=ot?'Leaving, but has no gate card':'Leaving the hospital';
+$('g-ptext').textContent=out?(ot?'With a card, find them in the list and tap Sign out.':'Every inpatient needs their own stamped gate pass from the records system, including a baby.'):'Give them a numbered gate card and write only its number. Do not write the patient\'s name.'+(ot?'':' If an outpatient is admitted, use the card they already have.');
+$('g-prow2').hidden=!pt;$('g-outbox').hidden=!out;$('g-stampbox').hidden=ot;$('g-help').hidden=!bad;$('g-pass').required=out&&!ot;
+$('g-namel').textContent=pt?(out?(ot?'Card number (if any)':'Gate pass number'+(bad?' (if any)':'')):'Gate card number'):q?'Taken out by':t==='c'?'Name or company':'Full name';
+$('g-name').required=!bad;$('g-deptl').textContent=q||out?'From ward or office':t==='p'?'Going to ward':'Going to';
+$('g-qrow').hidden=!q;$('g-prow').hidden=q||pt;$('g-item').required=$('g-ok').required=q;
+$('g-go').textContent=bad?'Record problem':q?'Sign equipment out':out?'Sign out':'Sign in';
+const w=$('g-why').value;$('g-why').innerHTML='<option value="">Choose…</option>'+opts(G[t][out?2:1],w)}
+const isLate=x=>Date.now()-x.at>LATE[x.t]*H;
+function drawHome(){const d=new Date(),h=d.getHours(),l=live(),a=S.g.filter(x=>!x.end);$('hello').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';$('today').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const stop=l.filter(t=>t.urg===3),un=l.filter(t=>t.urg<3&&!t.who),mi=S.m.filter(x=>!x.end),bad=a.filter(x=>x.bad),lt=a.filter(x=>!x.bad&&isLate(x)),inn=a.filter(x=>x.t!=='q'&&!x.bad).length;
+$('h-nums').innerHTML=[[l.length,'Problems not fixed'],[stop.length,'Care stopped',stop.length],[inn,'Signed in at the gate'],[mi.length,'Missing from a ward',mi.length]].map(x=>`<div class="${x[2]?'hot':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+const row=(t,k,c,j)=>`<li><div><b>${esc(t)}</b><br><span class="${c?'late':'s'}">${esc(k)}</span></div><button class="b" type="button" data-jump="${j}">Open</button></li>`;
+$('h-att').innerHTML=[...mi.map(x=>row(x.dept+', '+x.bed,'Patient missing from the ward',1,'gate')),...stop.map(t=>row(t.dept+': '+t.item+(t.where?', '+t.where:''),'Care stopped, '+t.st.toLowerCase(),1,'problems')),...bad.map(x=>row(x.name+', '+x.dept,'No stamped pass or card',1,'gate')),...un.map(t=>row(t.dept+': '+t.item+(t.where?', '+t.where:''),'Not assigned to anyone',0,'problems')),...lt.map(x=>row((x.t==='q'?x.item:x.name)+', '+x.dept,x.t==='q'?'Equipment not returned yet':'Signed in for '+dur(Date.now()-x.at),0,'gate'))].slice(0,8).join('')||'<li>Nothing needs attention.</li>';
+for(const[i,n]of[['b-problems',l.length],['b-gate',mi.length+bad.length]]){$(i).hidden=!n;$(i).textContent=n}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const[t,k]=b.dataset.jump.split(':');go(t);history.replaceState(null,'','#'+t);if(k){$('gt-'+k).checked=true;reset();if(k==='p'){$('g-dir').value='out';setGate()}$(k==='p'?'g-card':'g-name').focus()}else scrollTo(0,0)});
+function drawMiss(){const m=S.m.filter(x=>!x.end);$('m-box').hidden=!m.length;$('m-list').innerHTML=m.sort((a,b)=>b.risk-a.risk||a.at-b.at).map(x=>`<li><div><b>${esc(x.dept)}, ${esc(x.bed)}${x.risk?': high risk':''}</b><br>${x.look?esc(x.look)+'<br>':''}<span>Reported ${dur(Date.now()-x.at)} ago</span></div><button class="b" type="button" data-m="${x.id}" style="color:inherit;border-color:currentColor">Found, or ward has closed it</button></li>`).join('');
+$('g-watch').hidden=!m.length;$('g-watch').textContent='Could this be the missing patient? '+m.map(x=>x.dept+', '+x.bed+(x.look?' ('+x.look+')':'')).join('; ')}
+function drawGate(){drawMiss();const a=S.g.filter(x=>!x.end),inn=a.filter(x=>x.t!=='q'&&!x.bad),pp=a.filter(x=>x.bad),day=new Date().toDateString(),out=a.filter(x=>x.t==='q'),n=k=>inn.filter(x=>x.t===k).length,lt=inn.filter(isLate).length;
+$('g-nums').innerHTML=[[inn.length,'Signed in now'],[n('v'),'Visitors'],[S.g.filter(x=>PT(x)&&x.end&&new Date(x.end).toDateString()===day).length,'Patients left today'],[lt,'Stayed too long',lt],[out.length,'Equipment outside']].map(x=>`<div class="${x[2]?'hot':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+$('g-inh').textContent=inn.length+(inn.length===1?' person':' people')+' signed in';const q=norm($('g-q').value),hit=x=>!q||norm([x.name,x.dept,x.car,x.badge,G[x.t][0]].join(' ')).includes(q);
+const li=(x,b)=>`<li><div><b>${esc(x.t==='q'?x.item:x.name)}</b><br>${x.t==='q'?'From '+esc(x.dept)+', with '+esc(x.name):G[x.t][0]+', '+esc(x.dept)}<br><span class="s">${esc(x.why)}${x.badge?', badge '+esc(x.badge):''}${x.car?', '+esc(x.car):''}${x.bag?', '+esc(x.bag):''}${x.ok?', approved by '+esc(x.ok):''}</span><br><span class="${isLate(x)?'late':'s'}">${dur(Date.now()-x.at)}${isLate(x)?', check on this':''}</span></div><div style="display:grid;gap:6px">${x.t==='p'?`<button class="b" type="button" data-go="out" data-id="${x.id}">${x.bad?'Has stamped pass':'Sign out'}</button>`:''}${x.t==='p'&&!x.bad?'':`<button class="b" type="button" data-g="${x.id}">${b}</button>`}${x.t==='o'&&!x.bad?`<button class="b" type="button" data-go="in" data-id="${x.id}">Admitted</button>`:''}</div></li>`;
+$('g-in').innerHTML=inn.filter(hit).sort((x,y)=>isLate(y)-isLate(x)||x.at-y.at).map(x=>li(x,'Sign out')).join('')||'<li>No one matches.</li>';
+$('g-pbox').hidden=!pp.length;$('g-pp').innerHTML=pp.map(x=>li(x,'Left, ward told')).join('');
+$('g-out').innerHTML=out.map(x=>li(x,'Returned')).join('')||'<li>None</li>';
+$('g-done').innerHTML=S.g.filter(x=>x.end).sort((x,y)=>y.end-x.end).slice(0,100).map(x=>`<li><div><b>${esc(x.t==='q'?x.item:x.name)}</b>, ${esc(x.dept)}<br><span class="s">${PT(x)?esc(x.why)+', left '+when(x.end)+(x.bad?', no stamped pass or card, ward told':x.num?', gate pass '+esc(x.num):''):(x.t==='q'?'Out':'In')+' '+when(x.at)+', '+(x.t==='q'?'back':'out')+' '+when(x.end)}</span></div></li>`).join('')||'<li>None yet</li>'}
+const F=['item','dept','where','issue','detail','by','role'];
+const draft=()=>{try{localStorage.setItem(KD,JSON.stringify({type:type(),urg:document.querySelector('[name=urg]:checked').value,...Object.fromEntries(F.map(i=>[i,$(i).value]))}))}catch{}};
+$('f').addEventListener('input',()=>{dup();drawHere();draft()});
+$('herel').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('item').value=b.dataset.n;$('where').value=b.dataset.w;dup();drawHere();draft();$('issue').focus()};
+document.querySelectorAll('[name=type]').forEach(r=>r.onchange=()=>{$('item').value='';setType();dup();drawHere();draft()});
+const clear=()=>{for(const i of['item','where','issue','detail'])$(i).value='';$('u2').checked=true;dup();drawHere();draft()};
+$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();if(!v('item')||!v('by')){say('Please fill in the name fields.');return}
+const by=v('by')+', '+v('role'),at=Date.now(),id=S.n;
+act('Report '+id+' sent.',()=>{S.n++;S.t.push({id,type:type(),item:v('item'),where:v('where'),dept:v('dept'),issue:v('issue'),urg:+document.querySelector('[name=urg]:checked').value,detail:v('detail'),by,at,st:'New',who:'',more:0,fixed:null,log:[[at,'Reported by '+by]]})});clear()};
+$('dup').onclick=e=>{const id=+e.target.dataset.more;if(!id)return;const by=$('by').value.trim();if(!by){$('by').focus();say('Enter your name first, then add yourself.');return}
+act('Added you to report '+id+'.',()=>{const t=S.t.find(t=>t.id===id);t.more++;t.log.push([Date.now(),by+', '+$('role').value+' has the same problem'])});clear()};
+$('list').addEventListener('toggle',e=>{const id=+e.target.dataset.id;e.target.open?open.add(id):open.delete(id)},true);
+$('list').onclick=e=>{const el=e.target.closest('.tk');if(!el)return;const id=+el.dataset.id,t=S.t.find(t=>t.id===id);
+if('del'in e.target.dataset)act('Report '+id+' deleted.',()=>S.t=S.t.filter(x=>x!==t));
+if('save'in e.target.dataset){const st=el.querySelector('[data-st]').value,who=el.querySelector('[data-who]').value.trim(),nt=el.querySelector('[data-note]').value.trim();
+const w0=el.querySelector('[data-who]').defaultValue,s0=el.querySelector('[data-st] option[selected]').value;
+act('Report '+id+' updated.',()=>{const n=Date.now();if(who!==w0&&who!==t.who){t.who=who;t.log.push([n,who?'Given to '+who:'No longer assigned'])}if(st!==s0&&st!==t.st){t.st=st;t.fixed=st==='Fixed'?n:null;t.log.push([n,st==='Fixed'?'Marked as fixed':'Status: '+st])}if(nt)t.log.push([n,'Note: '+nt])})}};
+for(const i of['q','fd','ft','fs'])$(i).addEventListener('input',drawList);
+const KG='ops-gate-draft-1',gdraft=()=>{try{localStorage.setItem(KG,JSON.stringify({t:gtype(),...Object.fromEntries(GF.map(i=>[i,$(i).value]))}))}catch{}};
+$('gf').addEventListener('input',gdraft);document.querySelectorAll('[name=gt]').forEach(x=>x.onchange=()=>{link=0;$('g-dir').value='in';$('g-pass').value='';setGate();gdraft()});$('g-pass').onchange=$('g-dir').onchange=()=>{setGate();gdraft()};
+let link=0;const reset=()=>{link=0;GF.forEach(i=>$(i).value='');$('g-dir').value='in';setGate();gdraft()};
+$('gf').onsubmit=e=>{e.preventDefault();const t=gtype(),v=i=>$(i).value.trim(),n=v('g-name'),pt=PT({t}),out=pt&&v('g-dir')==='out',bad=out&&(t==='o'||v('g-pass')==='no'),T0=Date.now();
+const has=c=>c&&S.g.find(x=>!x.end&&PT(x)&&x.card&&norm(x.card)===norm(c));
+if((!n&&!bad)||(t==='q'&&(!v('g-item')||!v('g-ok')))){say('Please fill in the empty boxes.');return}
+const base={t,dept:v('g-dept'),why:v('g-why'),car:v('g-car').toUpperCase()};
+if(pt&&!out){const o=has(n);if(o&&!(t==='p'&&o.t==='o')){say('Card '+n+' is already in use.');return}
+act(o?'Card '+n+' is now an inpatient. A stamped pass is needed to leave.':G[t][0]+' signed in, card '+n+'.',()=>{if(o)Object.assign(o,base,{car:base.car||o.car});else S.g.push({...base,id:S.gn++,card:n,name:'Card '+n,at:T0,end:null})})}
+else if(out){const c=t==='p'?v('g-card'):n,o=has(c)||(t==='p'&&link&&S.g.find(x=>x.id===link&&!x.end));if(t==='p'&&c&&!o){say('Card '+c+' is not signed in. Check the number, or leave it empty.');return}
+if(t==='o'&&o){say('Card '+c+' is in the list. '+(o.t==='p'?'It belongs to an inpatient, who needs a stamped pass.':'Sign them out there.'));return}
+const used=t==='p'&&n&&S.g.find(x=>x.t==='p'&&x.end&&norm(x.num||'')===norm(n));if(used&&!bad){say('Pass '+n+' was already used on '+when(used.end)+'. Call the ward.');return}
+act(bad?'Problem recorded. Call the ward or clinic.':'Inpatient signed out with a stamped pass.',()=>{const f={...base,num:t==='p'?n:'',bad,end:bad?null:T0};if(o)Object.assign(o,f,!o.card&&!bad?{name:'Gate pass '+n}:{});else S.g.push({...f,id:S.gn++,card:'',name:bad?(t==='p'?'No stamped gate pass':'No gate card'):'Gate pass '+n,at:T0})})}
+else act(t==='q'?'Equipment signed out.':n+' signed in.',()=>S.g.push({...base,id:S.gn++,name:n,at:T0,badge:t==='q'?'':v('g-badge'),bag:t==='q'?'':v('g-bag'),item:t==='q'?v('g-item'):'',ok:t==='q'?v('g-ok'):'',end:null}));
+reset();$('g-name').focus()};
+$('gate').addEventListener('click',e=>{const k=e.target.dataset;if(k.go){const x=S.g.find(x=>x.id===+k.id);$('gt-p').checked=true;reset();$('g-dir').value=k.go;$(k.go==='out'?'g-card':'g-name').value=x.card||'';if(k.go==='out')$('g-dept').value=x.dept;setGate();gdraft();$('gf').scrollIntoView({block:'start'});$(k.go==='out'?'g-pass':'g-dept').focus();link=x.card?0:x.id;return}
+const id=+e.target.dataset.g;if(!id)return;const x=S.g.find(x=>x.id===id);act(x.bad?'Recorded as left. The ward was told.':x.t==='q'?'Equipment returned.':x.name+' signed out.',()=>x.end=Date.now())});
+$('g-q').addEventListener('input',drawGate);
+$('mf').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();act('The gate has been alerted.',()=>S.m.push({id:S.gn++,dept:v('m-dept'),bed:v('m-bed'),risk:+v('m-risk'),look:v('m-look'),at:Date.now(),end:null}));for(const i of['m-dept','m-bed','m-look'])$(i).value='';$('m-d').open=false};
+$('m-list').onclick=e=>{const id=+e.target.dataset.m;if(id)act('Alert closed.',()=>S.m.find(x=>x.id===id).end=Date.now())};
+$('g-copy').onclick=async()=>{const a=S.g.filter(x=>!x.end&&x.t!=='q'),x='Signed in at the hospital, '+when(Date.now())+': '+a.length+'\n'+a.map(x=>x.name+', '+G[x.t][0]+', '+x.dept+', in since '+when(x.at)).join('\n');try{await clip(x);say('List copied.')}catch{say('Copying was blocked by the browser.')}};
+$('undo').onclick=()=>{if(back){apply(S,back);back=null;save();draw();$('toast').hidden=true}};
+$('dtb').onclick=()=>S.d.on?act('Downtime ended. Now enter the paper records.',()=>{S.d.past.push([S.d.on,Date.now()]);S.d.on=null}):act('Downtime started.',()=>{S.d.on=Date.now();S.d.ck={};});
+$('downtime').addEventListener('change',e=>{const k=e.target.dataset;if(k.ck){S.d.ck[k.ck]=e.target.checked;save()}if(k.c){const[i,j]=k.c.split('-').map(Number),c=S.d.c[D[i]]||=[0,0];c[j]=Math.max(0,Math.floor(+e.target.value||0));e.target.value=c[j];$('l'+i).textContent=Math.max(0,c[0]-c[1]);save();if(!S.d.on)$('dtp').textContent=left()?left()+' paper records still need to be entered.':'All paper records are entered.'}});
+$('copy').onclick=async()=>{const s=stats(),x=`Hospital Ops Desk, ${when(Date.now())}\nNot fixed: ${s.l.length}\nCare stopped: ${s.stop}\nNot assigned: ${s.un}\nTypical time to fix: ${s.fix}\n\n`+s.l.map(t=>`${t.id} ${t.dept}, ${t.item}${t.where?' ('+t.where+')':''}: ${t.issue}. ${U[t.urg]}. ${t.st}${t.who?', '+t.who:''}. Open ${dur(Date.now()-t.at)}`).join('\n');try{await clip(x);say('Summary copied. Paste it into an email or WhatsApp.')}catch{say('Copying was blocked by the browser.')}};
+$('g-dept').innerHTML='<option value="">Choose…</option>'+opts(D);$('m-dept').innerHTML='<option value="">Choose…</option>'+opts(D.slice(0,6).filter(x=>x!=='Outpatient'));setGate();try{const d=JSON.parse(localStorage.getItem(KG));if(d){$('gt-'+d.t).checked=true;setGate();GF.forEach(i=>{if(d[i])$(i).value=d[i]});setGate()}}catch{}
+setType();try{const d=JSON.parse(localStorage.getItem(KD));if(d){$('ty-'+d.type).checked=true;setType();$('u'+d.urg).checked=true;F.forEach(i=>{if(d[i])$(i).value=d[i]})}}catch{}
+draw();const h0=location.hash.slice(1);if(/^(report|problems|downtime|gate)$/.test(h0))go(h0);
+let ver=-1,busy=false,again=false,late=false;
+const typing=()=>[...document.querySelectorAll('#list input,#cnt input')].some(e=>e===document.activeElement||e.value!==e.defaultValue)||[...document.querySelectorAll('#list select')].some(e=>e===document.activeElement||e.value!==e.querySelector('[selected]')?.value);
+const net=(ok,n)=>{$('sub').className=ok?'ok':'off';$('sub').textContent=ok?'Connected. Works without internet.':'Not connected. '+(n?n+(n===1?' change is':' changes are')+' saved on this computer and will be sent':'You can keep working, and changes will be sent')+' when the connection returns. Do not close this page.'};
+async function sync(){if(!NET)return;if(busy){again=true;return}busy=true;const sent=JSON.parse(JSON.stringify(S)),ops=diff(JSON.parse(base),sent);
+try{let code='';try{code=localStorage.getItem('ops-code')||''}catch{}
+const r=await fetch('/api/sync',{method:'POST',headers:{'Content-Type':'application/json','X-Code':code},body:JSON.stringify({v:ver,ops}),signal:AbortSignal.timeout(8000)});
+if(r.status===401||r.status===429){$('lock').hidden=false;$('lerr').textContent=r.status===429?'Too many tries. Wait one minute.':code?'That code is not correct.':'';throw 0}
+if(!r.ok)throw 0;const d=await r.json();$('lock').hidden=true;
+if(d.s){const mine=diff(sent,S);base=JSON.stringify(d.s);ver=d.v;S=apply(d.s,mine);try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(KB,base)}catch{}late=true}
+if(late&&!typing()){draw();late=false}net(true)}catch{net(false,ops.length)}busy=false;if(again){again=false;sync()}}
+$('lf').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('ops-code',$('code').value.trim())}catch{}$('code').value='';sync()};
+if(NET){$('sub').textContent='Connecting…';sync();setInterval(sync,4000)}
+setInterval(()=>{if(S.d.on)$('dth').textContent='System is down: '+dur(Date.now()-S.d.on);drawGate();drawHome()},3e4);
+}
+</script>
+</body>
+</html>

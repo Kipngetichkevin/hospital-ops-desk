@@ -1,0 +1,38 @@
+{
+  "name": "hospital-ops-desk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hospital Ops Desk",
+  "author": "Hospital Ops Desk",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "pack": "electron-builder --win dir --x64",
+    "installer": "node build/list-files.js && makensis build/installer.nsi",
+    "build": "npm run pack && npm run installer"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "ke.hospitalopsdesk.app",
+    "productName": "Hospital Ops Desk",
+    "files": [
+      "app/**",
+      "index.html",
+      "server.js",
+      "fonts/**",
+      "!node_modules"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "en-GB"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "build/icon.ico"
+    }
+  }
+}

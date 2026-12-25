@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Settings</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; font-src 'self' file:">
+<style>@font-face{font-family:Figtree;font-weight:300 900;src:url(../fonts/figtree.woff2)}
+:root{color-scheme:light dark;--p:light-dark(#eaf0ef,#0a1214);--bg:light-dark(#fff,#0d1719);--ink:light-dark(#12262a,#e9f1f1);--s:light-dark(#51666a,#a3b7b9);--l:light-dark(#cfdadb,#2c4145);--a:light-dark(#0b5f6d,#7fd0d9);--on:light-dark(#fff,#08262b)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--p);color:var(--ink);font:16px/1.5 Figtree,'Segoe UI',sans-serif;padding:28px}h1{font-size:26px;line-height:1.15;margin:0 0 6px}p{margin:0}.s{color:var(--s);font-size:14px}
+label.o{display:grid;grid-template-columns:24px 1fr;gap:12px;background:var(--bg);border:1.5px solid var(--l);border-radius:12px;padding:15px;margin-top:10px;cursor:pointer}label.o:has(:checked){border-color:var(--a);box-shadow:inset 0 0 0 1.5px var(--a)}input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:2px 0;accent-color:var(--a)}
+input[type=text]{font:inherit;color:inherit;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--l);border-radius:8px;background:var(--bg);margin-top:5px}
+button{font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:1.5px solid var(--a);border-radius:8px;background:none;color:var(--a);cursor:pointer}button.p{background:var(--a);color:var(--on)}:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+.x{margin-top:16px}.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.e{color:light-dark(#b8261b,#ff9587);font-weight:600;margin-top:12px}.c{background:var(--bg);border:1px solid var(--l);border-radius:12px;padding:16px;margin-top:20px;overflow-wrap:anywhere;user-select:text}.big{font-size:26px;font-weight:800;letter-spacing:2px}</style></head><body>
+<h1>How will this computer be used?</h1><p class="s">You can change this later in App, Settings.</p>
+<form id="f">
+<label class="o"><input type="radio" name="mode" value="alone"><span><b>Only this computer</b><br><span class="s">Good for trying the system.</span></span></label>
+<label class="o"><input type="radio" name="mode" value="share"><span><b>Main computer</b><br><span class="s">Keeps the records. Other computers connect to it over the hospital network. Choose this on one computer only.</span></span></label>
+<label class="o"><input type="radio" name="mode" value="join"><span><b>Connect to the main computer</b><br><span class="s">For the wards, the gate and other offices.</span></span></label>
+<div class="x" id="join" hidden><label for="addr"><b>Address of the main computer</b></label><input type="text" id="addr" placeholder="For example: 192.168.1.20" spellcheck="false"><p class="s">Next you will be asked for its access code.</p></div>
+<div class="x" id="share" hidden><label style="display:flex;gap:10px"><input type="checkbox" id="auto"> <span>Start when Windows starts</span></label><p class="s">If Windows Firewall asks, allow private networks only. Ask the ICT office first.</p></div>
+<p class="e" id="err" role="alert"></p>
+<div class="r"><button class="p" type="submit">Save and open</button></div></form>
+<div class="c" id="info" hidden><p><b>Give this to the other computers</b></p><p id="where"></p><p class="s" style="margin-top:8px">Access code</p><p class="big" id="code"></p></div>
+<div class="c" id="rec" hidden><b>Records on this computer</b><p class="s" id="dir"></p><div class="r"><button type="button" id="bk">Save a backup copy</button><button type="button" id="fo">Open the folder</button></div><p class="s" id="bm" role="status" style="margin-top:10px"></p></div>
+<script src="setup.js"></script></body></html>
