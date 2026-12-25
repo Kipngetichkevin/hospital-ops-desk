@@ -7,7 +7,7 @@ Unicode true
 ; makensis starts in this folder.
 !cd ".."
 !define NAME "Hospital Ops Desk"
-!define VERSION "1.0.0"
+!define VERSION "1.1.0"
 !define EXE "Hospital Ops Desk.exe"
 !define UKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\HospitalOpsDesk"
 !define FROM "dist/win-unpacked"

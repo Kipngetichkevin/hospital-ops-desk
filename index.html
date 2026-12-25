@@ -32,22 +32,26 @@ nav{display:flex;gap:4px}
 nav button{display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 12px;border:0;border-radius:9px;background:none;color:#dcebed;font-weight:600;cursor:pointer;text-align:left}
 nav button:hover{background:#ffffff17}nav button[aria-selected=true]{background:#fff;color:#0b4a55}
 nav svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#who{font-size:14px;line-height:1.35;padding-inline:6px}#who b{display:block;font-size:16px}#who .acts{gap:12px;margin-top:4px}#who button{background:none;border:0;padding:6px 0;min-height:32px;color:#fff;text-decoration:underline;cursor:pointer}#who select{color:var(--ink);margin-top:4px}#hosp{font-size:14px;color:#d3e6e8}
 .bdg{margin-left:auto;background:#ffcf70;color:#3b2a00;border-radius:20px;padding:0 8px;font-size:14px;line-height:22px}
 #dn{background:var(--bad);color:light-dark(#fff,#2a0b07);font-weight:700;padding:10px 0}
 main.w{padding:26px clamp(16px,3vw,40px) 48px;max-width:1320px;margin:0;width:100%}
 form,aside,.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2vw,24px)}#lock form,#m-d form{border:0;padding:0;background:none}
-@media(min-width:861px){body{display:grid;grid-template-columns:244px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}header{grid-row:1/3;grid-column:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;overflow:auto}nav{flex-direction:column}#sub{margin-top:auto}#dn,main{grid-column:2}main{grid-row:2}}
+@media(min-width:861px){body{display:grid;grid-template-columns:244px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}header{grid-row:1/3;grid-column:1;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;overflow:auto}nav{flex-direction:column}#who{margin-top:auto}#dn,main{grid-column:2}main{grid-row:2}}
 @media(max-width:860px){nav{flex-wrap:wrap;margin-top:12px}nav button{padding:8px 10px;gap:7px;font-size:15px}#sub{margin-top:8px}}
 </style>
 <header>
-<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><rect x="12" y="11" width="24" height="28" rx="4" fill="#0b4a55"/><rect x="18" y="7" width="12" height="8" rx="3" fill="#ffcf70"/><path d="m17.500 27 4.500 4.500 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Hospital Ops Desk</h1></div>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><rect x="12" y="11" width="24" height="28" rx="4" fill="#0b4a55"/><rect x="18" y="7" width="12" height="8" rx="3" fill="#ffcf70"/><path d="m17.500 27 4.500 4.500 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1 id="appn">Hospital Ops Desk</h1><span id="hosp"></span></div></div>
 <nav role="tablist" aria-label="Sections">
 <button role="tab" id="t-home" aria-controls="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></button>
 <button role="tab" id="t-report" aria-controls="report" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Report a problem</span></button>
 <button role="tab" id="t-problems" aria-controls="problems" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Problems</span><b class="bdg" id="b-problems" hidden></b></button>
 <button role="tab" id="t-gate" aria-controls="gate" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5h16v15M9 5v15M15 5v15M4 12h16"/></svg><span>Gate</span><b class="bdg" id="b-gate" hidden></b></button>
 <button role="tab" id="t-downtime" aria-controls="downtime" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7 7a7 7 0 1 0 10 0"/></svg><span>System is down</span></button>
+<span id="fnav" style="display:contents"></span>
+<button role="tab" id="t-admin" aria-controls="admin" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>Settings</span></button>
 </nav>
+<div id="who"><b id="me-name"></b><span id="me-role"></span><div class="acts"><button type="button" id="b-pass">Change password</button><button type="button" id="b-out">Sign out</button></div><label id="asl" hidden>View the demo as<select id="as"></select></label></div>
 <p id="sub">Demo with sample data, saved only in this browser.</p>
 </header>
 <div id="dn" role="status" hidden><div class="w" id="dntext"></div></div>
@@ -60,10 +64,10 @@ form,aside,.card{background:var(--bg);border:1px solid var(--line);border-radius
 <section id="home" role="tabpanel" aria-labelledby="t-home">
 <h2 id="hello"></h2><p class="s" id="today"></p>
 <div class="quick">
-<button class="m" type="button" data-jump="report"><b>Report a problem</b><span class="s">Equipment, records system or computer</span></button>
-<button type="button" data-jump="gate:v"><b>Sign in a visitor</b><span class="s">At the gate</span></button>
-<button type="button" data-jump="gate:p"><b>Inpatient leaving</b><span class="s">Check the stamped gate pass</span></button>
-<button type="button" data-jump="downtime"><b>System is down</b><span class="s">Start the clock, use paper</span></button>
+<button class="m" type="button" data-jump="report"><b>Report a problem</b><span class="s sy">Equipment, records system or computer</span></button>
+<button type="button" data-jump="gate:v" data-r="admin manager gate admissions"><b>Sign in a visitor</b><span class="s">At the gate</span></button>
+<button type="button" data-jump="gate:p" data-r="admin manager gate admissions"><b>Inpatient leaving</b><span class="s">Check the stamped gate pass</span></button>
+<button type="button" data-jump="downtime" data-r="admin manager ward repair admissions"><b>System is down</b><span class="s">Start the clock, use paper</span></button>
 </div>
 <div class="nums" id="h-nums"></div>
 <div class="card"><h3>Needs attention now</h3><ul class="gl" id="h-att"></ul></div>
@@ -90,11 +94,7 @@ aside li{padding:12px 0;border-top:1px solid var(--line)}aside ul{list-style:non
 <form id="f" autocomplete="off">
 <h2>What isn't working?</h2>
 <p class="note">Patient in danger? Get clinical help and backup equipment first, then report.</p>
-<fieldset><legend>Type of problem</legend><div class="pick">
-<label><input type="radio" name="type" id="ty-e" value="e" checked>Medical equipment<small>Monitors, pumps, beds</small></label>
-<label><input type="radio" name="type" id="ty-s" value="s">Records system<small>Login, claims, records</small></label>
-<label><input type="radio" name="type" id="ty-i" value="i">Computer or network<small>PCs, printers, internet</small></label>
-</div></fieldset>
+<fieldset><legend>Type of problem</legend><div class="pick" id="types"></div></fieldset>
 <div class="row">
 <div><label for="dept">Ward or office</label><select id="dept" required></select></div>
 <div><label for="item" id="iteml">Device name</label><input id="item" list="names" required maxlength="60"><datalist id="names"></datalist></div>
@@ -111,10 +111,7 @@ aside li{padding:12px 0;border-top:1px solid var(--line)}aside ul{list-style:non
 <label><input type="radio" name="urg" id="u1" value="1">Minor<small>Can wait</small></label>
 </div></fieldset>
 <div><label for="detail">More details <small>Optional. Never write a patient's name or number.</small></label><textarea id="detail" rows="3" maxlength="400"></textarea></div>
-<div class="row">
-<div><label for="by">Your name</label><input id="by" required maxlength="50"></div>
-<div><label for="role">Your role</label><select id="role"><option>Nurse<option>Doctor<option>Clinical officer<option>Lab staff<option>Pharmacy staff<option>Records staff<option>Other</select></div>
-</div>
+<p class="s" id="as-me"></p>
 <div><button class="b p" type="submit">Send report</button></div>
 </form>
 <aside><h3 id="nowh"></h3><p class="s">Check here first. It may already be reported.</p><ul id="now"></ul></aside>
@@ -138,7 +135,7 @@ aside li{padding:12px 0;border-top:1px solid var(--line)}aside ul{list-style:non
 <div class="tools">
 <div><label for="q">Search</label><input id="q" type="search" placeholder="Device, ward or name"></div>
 <div><label for="fd">Ward or office</label><select id="fd"></select></div>
-<div><label for="ft">Type</label><select id="ft"><option value="">All<option value="e">Equipment<option value="s">Records system<option value="i">Computer</select></div>
+<div><label for="ft">Type</label><select id="ft"></select></div>
 <div><label for="fs">Status</label><select id="fs"><option value="open">Not fixed<option value="Fixed">Fixed<option value="">All</select></div>
 </div><div id="list"></div></div>
 <aside><h3>Not fixed, by ward or office</h3><div class="bars" id="bars"></div><h3 style="margin-top:26px">Reported most often</h3><ul id="top"></ul></aside>
@@ -150,7 +147,7 @@ aside li{padding:12px 0;border-top:1px solid var(--line)}aside ul{list-style:non
 .cnt{width:100%;border-collapse:collapse;margin-top:12px}.cnt th,.cnt td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--line)}.cnt input{max-width:92px}.left{font-weight:700}
 </style>
 <section id="downtime" role="tabpanel" aria-labelledby="t-downtime" hidden>
-<h2>When the records system or the internet is down</h2>
+<h2 class="sy">When the records system or the internet is down</h2>
 <div class="dt"><h3 id="dth"></h3><p id="dtp" class="s"></p><button class="b p" id="dtb" type="button"></button></div>
 <div class="two"><div class="card">
 <h3>While it is down</h3><ul class="steps" id="s1"></ul>
@@ -168,14 +165,14 @@ aside li{padding:12px 0;border-top:1px solid var(--line)}aside ul{list-style:non
 @media(max-width:760px){.pick.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section id="gate" role="tabpanel" aria-labelledby="t-gate" hidden>
-<div class="head"><h2>Gate sign in and out</h2><button class="b" id="g-copy" type="button">Copy list of who is inside</button></div>
-<div class="nums" id="g-nums"></div>
+<div class="head"><h2>Gate sign in and out</h2><button class="b" id="g-copy" type="button" data-r="admin manager gate admissions">Copy list of who is inside</button></div>
+<div class="nums" id="g-nums" data-r="admin manager gate admissions"></div>
 <div id="m-box" class="note" style="margin-bottom:26px" hidden><h3>Missing from a ward</h3><ul class="gl" id="m-list"></ul></div>
-<details class="card" id="m-d" style="margin-bottom:22px"><summary style="cursor:pointer;font-weight:700">For wards: tell the gate that an inpatient is missing</summary>
+<details class="card" id="m-d" data-r="admin manager ward admissions" style="margin-bottom:22px"><summary style="cursor:pointer;font-weight:700">For wards: tell the gate that an inpatient is missing</summary>
 <form id="mf" autocomplete="off" style="margin-top:14px"><div class="row"><div><label for="m-dept">Ward</label><select id="m-dept" required></select></div><div><label for="m-bed">Bed</label><input id="m-bed" maxlength="20" required></div></div>
 <div class="row"><div><label for="m-risk">How urgent?</label><select id="m-risk"><option value="1">High risk: very ill, confused or a child<option value="0">Other</select></div><div><label for="m-look">How to recognise them <small>Optional</small></label><input id="m-look" maxlength="100" placeholder="Age group, clothes, bandage"></div></div>
 <p class="s">Search the ward and toilets first. Do not write the patient's name or illness.</p><div><button class="b p" type="submit">Alert the gate</button></div></form></details>
-<div class="two">
+<div class="two" data-r="admin manager gate admissions">
 <form id="gf" autocomplete="off">
 <p class="note">Never stop an emergency patient or an ambulance to sign in. Let them through.</p>
 <fieldset><legend>Who or what is passing?</legend><div class="pick g4">
@@ -203,28 +200,36 @@ aside li{padding:12px 0;border-top:1px solid var(--line)}aside ul{list-style:non
 <div id="g-pbox" hidden><h3 style="margin-top:26px">No stamped pass or card</h3><ul class="gl" id="g-pp"></ul></div>
 <h3 style="margin-top:26px">Equipment outside</h3><ul class="gl" id="g-out"></ul></aside>
 </div>
-<details id="g-log"><summary>Completed gate records</summary><ul class="gl" id="g-done"></ul></details>
+<details id="g-log" data-r="admin manager gate admissions"><summary>Completed gate records</summary><ul class="gl" id="g-done"></ul></details>
 </section>
+
+<style>
+.pv{width:100%;border-collapse:collapse}.pv th,.pv td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}.pv th{white-space:nowrap}
+</style>
+<section id="page" role="tabpanel" hidden><h2 id="p-name" style="margin-bottom:18px"></h2><div class="two"><form id="pf" autocomplete="off"></form>
+<div class="card"><label for="p-q">Search</label><input id="p-q" type="search"><div class="scroll" id="p-list" style="margin-top:14px;overflow-x:auto"></div></div></div></section>
+
+<style>
+#ad-nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}#ad-nav button{min-height:42px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}#ad-nav button[aria-pressed=true]{background:var(--act);color:var(--on);border-color:var(--act)}
+#ad{max-width:900px}#ad h3{margin-bottom:4px}#ad textarea{min-height:170px}.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:0}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--act)}
+.fr{display:grid;grid-template-columns:2fr 1.2fr auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.fr [data-o]{grid-column:1/-1}.pp{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:10px}
+@media(max-width:560px){.fr{grid-template-columns:1fr 1fr}}
+</style>
+<section id="admin" role="tabpanel" aria-labelledby="t-admin" hidden><h2>Settings</h2><p class="s">Only an Admin can see this. Changes reach every computer within a few seconds.</p>
+<div id="ad-nav" role="group" aria-label="Settings sections"></div><form id="ad" autocomplete="off"></form></section>
 </main>
 
 <style>
 #toast{position:fixed;inset:auto 16px 16px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;display:flex;gap:14px;justify-content:space-between;align-items:center;font-weight:600}#toast button{background:none;border:0;color:inherit;text-decoration:underline;font-weight:800;min-height:44px;cursor:pointer}
 </style>
-<div id="lock" hidden style="position:fixed;inset:0;background:var(--bg);z-index:9;display:grid;place-items:center;padding:20px"><form id="lf" style="width:min(360px,100%)"><h2>Enter the access code</h2><p class="s">Ask the person who looks after this system.</p><div><label for="code">Access code</label><input id="code" inputmode="numeric" autocomplete="off" required></div><p id="lerr" class="late" role="alert"></p><div><button class="b p" type="submit">Open</button></div></form></div>
+<div id="lock" hidden style="position:fixed;inset:0;background:var(--page);z-index:9;display:grid;place-items:center;padding:20px;overflow:auto"><form id="lf" class="card" style="width:min(420px,100%);border:1px solid var(--line);padding:26px;background:var(--bg)"></form></div>
 <div id="toast" role="status" hidden><span id="tm"></span><button id="undo" type="button">Undo</button></div>
+<script type="application/json" id="defaults">{"names":{"app":"Hospital Ops Desk","hospital":"","system":"the records system","idle":30},"wards":[{"n":"Emergency","b":true},{"n":"Outpatient","b":false},{"n":"Maternity","b":true},{"n":"Newborn unit","b":true},{"n":"Children's ward","b":true},{"n":"Theatre","b":true},{"n":"Laboratory","b":false},{"n":"Pharmacy","b":false},{"n":"Radiology","b":false},{"n":"Records","b":false},{"n":"Administration office","b":false},{"n":"Accounts office","b":false}],"types":[{"k":"e","n":"Medical equipment","h":"Monitors, pumps, beds","l":"Device name","d":true,"items":["Patient monitor","Infusion pump","Oxygen concentrator","Suction machine","Incubator","Ultrasound machine","X-ray machine","Blood pressure machine","Weighing scale","Pulse oximeter","Autoclave","Hospital bed"],"issues":["Does not switch on","Gives wrong readings","Alarm or error message","Broken or missing part","Battery not holding charge","Other"]},{"k":"s","n":"Records system","h":"Login, claims, records","l":"Part of the system","d":false,"items":["Login","Patient registration","Fingerprint check","Consultation notes","Lab requests","Lab results","Pharmacy","Billing","Insurance claims","Whole system"],"issues":["Cannot log in","Very slow","Page or form error","Record not found","Cannot save","Completely down","Other"]},{"k":"i","n":"Computer or network","h":"PCs, printers, internet","l":"Device name","d":true,"items":["Desktop computer","Laptop","Tablet","Printer","Fingerprint reader","Internet connection","Telephone"],"issues":["Does not switch on","Not connected","Very slow","Will not print","Broken or missing part","Other"]}],"devices":{"Emergency":{"e":["Patient monitor|Bed 1","Patient monitor|Bed 4","Suction machine"]},"Outpatient":{"e":["Blood pressure machine|Room 1","Blood pressure machine|Room 2","Weighing scale"],"i":["Printer|Reception","Fingerprint reader|Desk 1"]},"Maternity":{"e":["Ultrasound machine","Infusion pump|Bed 2"]},"Newborn unit":{"e":["Oxygen concentrator|Room 1","Oxygen concentrator|Room 2","Incubator"]},"Children's ward":{"e":["Infusion pump|Bed 3","Pulse oximeter"]},"Theatre":{"e":["Suction machine","Autoclave"]},"Radiology":{"e":["X-ray machine","Ultrasound machine"]},"Laboratory":{"i":["Internet connection","Printer"]},"Pharmacy":{"i":["Desktop computer","Printer"]},"Records":{"i":["Desktop computer|Desk 1","Desktop computer|Desk 2"]},"Administration office":{"i":["Desktop computer","Printer"]},"Accounts office":{"i":["Desktop computer","Printer"]}},"steps":{"down":["Tell the ward in charge and report it on this page.","Check whether other departments are affected, so ICT knows how wide it is.","Move to the approved paper forms. Write date, time, and your name on each one.","Use two identifiers for every patient, as you normally do.","Send lab and pharmacy requests on paper, and phone urgent results.","Keep all paper forms in one marked folder per department."],"back":["Confirm with ICT that the system is stable before you start entering records.","Enter urgent and admitted patients first.","Use the time care was given, not the time you typed it.","Have a second person check medicines, allergies and results.","Record every form as entered in the table, until none are left.","File the paper forms as hospital policy requires."]},"gate":{"v":{"r":["Visiting a patient","Meeting","Collecting documents","Other"],"l":3},"s":{"r":["Starting shift","Meeting or training","Other"],"l":14},"c":{"r":["Delivery","Repair or maintenance","Cleaning or waste","Other"],"l":8},"q":{"r":["Repair","Calibration","Lent to another hospital","Disposal","Other"],"l":168},"p":{"r":["Admission","Referred here","Returning from leave","Other"],"l":0,"x":["Discharged","Baby going home","Referred to another hospital","Temporary leave","Other"]},"o":{"r":["Clinic visit","Emergency","Tests or X-ray","Collecting medicine","Other"],"l":8,"x":["Says the visit is finished","Other"]}},"forms":[]}</script>
 <script>
 {
 const $=i=>document.getElementById(i),H=36e5,K='ops-desk-1',KD='ops-draft-1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const D=['Emergency','Outpatient','Maternity','Newborn unit','Children\'s ward','Theatre','Laboratory','Pharmacy','Radiology','Records','Administration office','Accounts office'];
-const E={'Emergency':['Patient monitor|Bed 1','Patient monitor|Bed 4','Suction machine|'],'Outpatient':['Blood pressure machine|Room 1','Blood pressure machine|Room 2','Weighing scale|'],'Maternity':['Ultrasound machine|','Infusion pump|Bed 2'],'Newborn unit':['Oxygen concentrator|Room 1','Oxygen concentrator|Room 2','Incubator|'],"Children's ward":['Infusion pump|Bed 3','Pulse oximeter|'],'Theatre':['Suction machine|','Autoclave|'],'Radiology':['X-ray machine|','Ultrasound machine|']};
-const C={'Outpatient':['Printer|Reception','Fingerprint reader|Desk 1'],'Laboratory':['Internet connection|','Printer|'],'Pharmacy':['Desktop computer|','Printer|'],'Records':['Desktop computer|Desk 1','Desktop computer|Desk 2'],'Administration office':['Desktop computer|','Printer|'],'Accounts office':['Desktop computer|','Printer|']};
-const T={e:['Medical equipment','Device name',['Patient monitor','Infusion pump','Oxygen concentrator','Suction machine','Incubator','Ultrasound machine','X-ray machine','Blood pressure machine','Weighing scale','Pulse oximeter','Autoclave','Hospital bed'],['Does not switch on','Gives wrong readings','Alarm or error message','Broken or missing part','Battery not holding charge','Other']],
-s:['Records system','Part of the system',['Login','Patient registration','Fingerprint check','Consultation notes','Lab requests','Lab results','Pharmacy','Billing','Insurance claims','Whole system'],['Cannot log in','Very slow','Page or form error','Record not found','Cannot save','Completely down','Other']],
-i:['Computer or network','Device name',['Desktop computer','Laptop','Tablet','Printer','Fingerprint reader','Internet connection','Telephone'],['Does not switch on','Not connected','Very slow','Will not print','Broken or missing part','Other']]};
-const U={3:'Care stopped',2:'Care slower',1:'Minor'},ST=['New','In progress','Waiting for parts','Fixed'];
-const S1=['Tell the ward in charge and report it on this page.','Check whether other departments are affected, so ICT knows how wide it is.','Move to the approved paper forms. Write date, time, and your name on each one.','Use two identifiers for every patient, as you normally do.','Send lab and pharmacy requests on paper, and phone urgent results.','Keep all paper forms in one marked folder per department.'];
-const S2=['Confirm with ICT that the system is stable before you start entering records.','Enter urgent and admitted patients first.','Use the time care was given, not the time you typed it.','Have a second person check medicines, allergies and results.','Record every form as entered in the table, until none are left.','File the paper forms as hospital policy requires.'];
+const DEF=JSON.parse($('defaults').textContent),U={3:'Care stopped',2:'Care slower',1:'Minor'},ST=['New','In progress','Waiting for parts','Fixed'],GN={v:'Visitor',s:'Staff',c:'Contractor',q:'Equipment',p:'Inpatient',o:'Outpatient'};
 const now=Date.now(),mk=(id,type,item,where,dept,issue,urg,by,h,st,who,more,fh)=>({id,type,item,where,dept,issue,urg,detail:'',by,at:now-h*H,st,who,more,fixed:fh==null?null:now-fh*H,log:[[now-h*H,'Reported by '+by]].concat(who?[[now-(h*.8)*H,'Given to '+who]]:[],fh==null?[]:[[now-fh*H,'Marked as fixed']])});
 const seed=()=>({n:1010,t:[
 mk(1009,'s','Insurance claims','','Records','Page or form error',2,'Sample: Joy, Records staff',1.2,'New','',3),
@@ -236,23 +241,27 @@ mk(1004,'e','Suction machine','','Theatre','Does not switch on',2,'Sample: Ali, 
 mk(1003,'s','Login','','Maternity','Cannot log in',2,'Sample: Ruth, Nurse',75,'Fixed','ICT office',1,71),
 mk(1002,'i','Internet connection','','Laboratory','Very slow',2,'Sample: Sam, Lab staff',98,'Fixed','ICT office',4,92)],
 d:{on:null,ck:{},c:{},past:[[now-98*H,now-95.5*H]]}});
-const NET=!!window.OPS_SERVER,KB=K+'-base',blank=()=>({n:1001,t:[],d:{on:null,ck:{},c:{},past:[]},g:[],gn:1,m:[]});
+const NET=!!window.OPS_SERVER,KB=K+'-base',blank=()=>({n:1001,t:[],d:{on:null,ck:{},c:{},past:[]},g:[],gn:1,m:[],r:[],cfg:JSON.parse(JSON.stringify(DEF))});
+const ALL=['home','report','problems','gate','downtime'],ROLE={admin:['Admin',[...ALL,'admin']],manager:['Manager',ALL],ward:['Doctor or nurse',ALL],repair:['Repair or ICT',['home','report','problems','downtime']],gate:['Gate',['home','report','gate']],admissions:['Admissions',['home','report','gate','downtime']]};
+let me=NET?null:{id:'demo',name:'Sample: You',job:'Administrator',role:'admin'};const is=(...a)=>!!me&&a.includes(me.role);
 let S=NET?blank():seed(),base=NET?JSON.stringify(blank()):'',back=null,open=new Set(),tab='home',tt;
-try{const v=JSON.parse(localStorage.getItem(K));if(v&&v.t&&v.d)S=v}catch{}
-const G={v:['Visitor',['Visiting a patient','Meeting','Collecting documents','Other']],s:['Staff',['Starting shift','Meeting or training','Other']],c:['Contractor',['Delivery','Repair or maintenance','Cleaning or waste','Other']],q:['Equipment',['Repair','Calibration','Lent to another hospital','Disposal','Other']],p:['Inpatient',['Admission','Referred here','Returning from leave','Other'],['Discharged','Baby going home','Referred to another hospital','Temporary leave','Other']],o:['Outpatient',['Clinic visit','Emergency','Tests or X-ray','Collecting medicine','Other'],['Says the visit is finished','Other']]},LATE={v:3,s:14,c:8,q:168,p:1/0,o:8};
+if(!NET)try{const v=JSON.parse(localStorage.getItem(K));if(v&&v.t&&v.d)S=v}catch{}
+S.cfg={...JSON.parse(JSON.stringify(DEF)),...S.cfg};if(!Array.isArray(S.r))S.r=[];
 const gseed=()=>[['v','Sample: Grace N.','Maternity','Visiting a patient',.7,'','14',''],['v','Sample: Daniel O.','Children\'s ward','Visiting a patient',4.2,'','09',''],['c','Sample: Medical gas supplier','Newborn unit','Delivery',1.1,'KDA 000A','C2','Oxygen cylinders'],['s','Sample: Faith K.','Laboratory','Starting shift',3.4,'','',''],['q','Sample: Biomedical technician','Emergency','Repair',50,'','','',null,'Blood pressure machine','Sample: Ward in charge'],['v','Sample: John M.','Accounts office','Meeting',6,'','11','',5]].map((x,i)=>({id:i+1,t:x[0],name:x[1],dept:x[2],why:x[3],at:now-x[4]*H,car:x[5],badge:x[6],bag:x[7],end:x[8]?now-x[8]*H:null,item:x[9]||'',ok:x[10]||''}));
-if(!Array.isArray(S.g)){S.g=gseed().concat([{id:7,t:'o',card:'31',name:'Card 31',dept:'Outpatient',why:'Clinic visit',at:now-1.6*H,end:null},{id:8,t:'p',card:'18',name:'Card 18',dept:'Maternity',why:'Admission',at:now-41*H,end:null}]);S.gn=20}if(!Array.isArray(S.m))S.m=[];for(const c of['t','g','m'])for(const x of S[c])x.u||=c+x.id;const PT=x=>x.t==='p'||x.t==='o';
-if(NET)try{base=localStorage.getItem(KB)||base}catch{}
+if(!Array.isArray(S.g)){S.g=gseed().concat([{id:7,t:'o',card:'31',name:'Card 31',dept:'Outpatient',why:'Clinic visit',at:now-1.6*H,end:null},{id:8,t:'p',card:'18',name:'Card 18',dept:'Maternity',why:'Admission',at:now-41*H,end:null}]);S.gn=20}if(!Array.isArray(S.m))S.m=[];for(const c of['t','g','m','r'])for(const x of S[c])x.u||=c+x.id;const PT=x=>x.t==='p'||x.t==='o';
+const wards=()=>S.cfg.wards.map(w=>w.n),TY=k=>S.cfg.types.find(t=>t.k===k)||{k,n:'Removed type',l:'Name',items:[],issues:[]};
+const sys=x=>{const n=S.cfg.names.system;return n==='the records system'?x:x.replace(/(the )?records system/gi,()=>n)};
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,'0')).join('');
-const tag=()=>{for(const c of['t','g','m'])S[c].forEach(x=>x.u||=uid())};
+const tag=()=>{for(const c of['t','g','m','r'])S[c].forEach(x=>x.u||=uid())};
 // What changed between two states, one entry per record, so two computers never overwrite each other's work.
 function diff(A,B){const o=[],put=(c,u,rec)=>o.push({c,u,rec}),j=JSON.stringify;
-for(const c of['t','g','m']){const a=new Map(A[c].map(x=>[x.u,x])),b=new Map(B[c].map(x=>[x.u,x]));for(const[u,x]of b)if(j(a.get(u))!==j(x))put(c,u,x);for(const u of a.keys())if(!b.has(u))put(c,u,null)}
+for(const c of['t','g','m','r']){const a=new Map(A[c].map(x=>[x.u,x])),b=new Map(B[c].map(x=>[x.u,x]));for(const[u,x]of b)if(j(a.get(u))!==j(x))put(c,u,x);for(const u of a.keys())if(!b.has(u))put(c,u,null)}
 for(const c of['ck','c'])for(const k of new Set([...Object.keys(A.d[c]),...Object.keys(B.d[c])]))if(j(A.d[c][k])!==j(B.d[c][k]))put(c,k,B.d[c][k]??null);
-for(const k of['on','past'])if(j(A.d[k])!==j(B.d[k]))put('d',k,B.d[k]);return JSON.parse(j(o))}
-function apply(X,ops){for(const{c,u,rec}of ops){if(c==='d')X.d[u]=rec;else if(c==='ck'||c==='c'){if(rec===null)delete X.d[c][u];else X.d[c][u]=rec}else{const i=X[c].findIndex(x=>x.u===u);if(rec===null){if(i>=0)X[c].splice(i,1)}else if(i>=0)X[c][i]=rec;else X[c].push(rec)}}
+for(const k of['on','past'])if(j(A.d[k])!==j(B.d[k]))put('d',k,B.d[k]);for(const k of Object.keys(B.cfg))if(j(A.cfg?.[k])!==j(B.cfg[k]))put('cfg',k,B.cfg[k]);return JSON.parse(j(o))}
+function apply(X,ops){for(const{c,u,rec}of ops){if(c==='cfg')X.cfg[u]=rec;else if(c==='d')X.d[u]=rec;else if(c==='ck'||c==='c'){if(rec===null)delete X.d[c][u];else X.d[c][u]=rec}else{const i=X[c].findIndex(x=>x.u===u);if(rec===null){if(i>=0)X[c].splice(i,1)}else if(i>=0)X[c][i]=rec;else X[c].push(rec)}}
 X.n=Math.max(X.n,...X.t.map(x=>x.id+1));X.gn=Math.max(X.gn,...X.g.concat(X.m).map(x=>x.id+1));return X}
-const save=()=>{tag();try{localStorage.setItem(K,JSON.stringify(S));if(NET)localStorage.setItem(KB,base)}catch{}if(NET)sync()};
+const keep=()=>{const x=NET?':'+me.id:'';localStorage.setItem(K+x,JSON.stringify(S));if(NET)localStorage.setItem(KB+x,base)};
+const save=()=>{tag();try{keep()}catch{}if(NET)sync()};
 const dur=m=>{const h=m/H;return h<1?Math.max(1,Math.round(m/6e4))+' min':h<48?Math.round(h)+' h':Math.round(h/24)+' days'};
 const when=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const say=(m,u)=>{$('tm').textContent=m;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)};
@@ -261,10 +270,11 @@ const live=()=>S.t.filter(t=>t.st!=='Fixed').sort((a,b)=>b.urg-a.urg||a.at-b.at)
 const name=t=>esc(t.item)+(t.where?', '+esc(t.where):'');
 const type=()=>document.querySelector('[name=type]:checked').value;
 const opts=(a,s)=>a.map(x=>`<option${x===s?' selected':''}>${esc(x)}</option>`).join('');
-$('dept').innerHTML='<option value="">Choose…</option>'+opts(D);$('fd').innerHTML='<option value="">All</option>'+opts(D);
-function setType(){const t=T[type()];$('iteml').textContent=t[1];$('names').innerHTML=t[2].map(x=>`<option value="${esc(x)}">`).join('');$('issue').innerHTML='<option value="">Choose…</option>'+opts(t[3]);$('item').placeholder='Type a name, for example: '+t[2][0]}
-function drawHere(){const d=$('dept').value,t=type(),a=d&&t!=='s'?[...new Set([...((t==='e'?E:C)[d]||[]),...S.t.filter(x=>x.dept===d&&x.type===t).map(x=>x.item+'|'+x.where)])]:[];
-$('here').hidden=!a.length;$('hereh').textContent=(t==='e'?'Equipment':'Computers and network')+' in '+d;
+const fill=(id,h)=>{const e=$(id),v=e.value;e.innerHTML=h;if([...e.options].some(o=>o.value===v))e.value=v};
+const pickOne='<option value="">Choose…</option>';
+function setType(){const t=TY(type());$('iteml').textContent=t.l;$('names').innerHTML=t.items.map(x=>`<option value="${esc(x)}">`).join('');fill('issue',pickOne+opts(t.issues));$('item').placeholder=t.items[0]?'Type a name, for example: '+t.items[0]:'Type a name'}
+function drawHere(){const d=$('dept').value,t=type(),T0=TY(t),a=d&&T0.d?[...new Set([...(S.cfg.devices[d]?.[t]||[]).map(x=>x.includes('|')?x:x+'|'),...S.t.filter(x=>x.dept===d&&x.type===t).map(x=>x.item+'|'+x.where)])]:[];
+$('here').hidden=!a.length;$('hereh').textContent=T0.n+' in '+d;
 $('herel').innerHTML=a.map(x=>{const[n,w]=x.split('|');return`<button class="b" type="button" data-n="${esc(n)}" data-w="${esc(w)}" aria-pressed="${n===$('item').value&&w===$('where').value}">${esc(n)}${w?', '+esc(w):''}</button>`}).join('')}
 async function clip(x){if(navigator.clipboard)return navigator.clipboard.writeText(x);const a=document.createElement('textarea');a.value=x;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();if(!ok)throw 0}
 const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
@@ -276,39 +286,41 @@ $('now').innerHTML=l.slice(0,5).map(t=>`<li><b>${esc(t.dept)}: ${name(t)}</b><br
 function drawList(){const q=norm($('q').value),ft=$('ft').value,fd=$('fd').value,fs=$('fs').value;
 const l=S.t.filter(t=>(!fd||t.dept===fd)&&(!ft||t.type===ft)&&(!fs||(fs==='open'?t.st!=='Fixed':t.st==='Fixed'))&&(!q||norm([t.item,t.where,t.dept,t.issue,t.by,t.who,t.id].join(' ')).includes(q))).sort((a,b)=>(a.st==='Fixed')-(b.st==='Fixed')||b.urg-a.urg||a.at-b.at);
 $('list').innerHTML=l.map(t=>`<details class="tk" data-id="${t.id}"${open.has(t.id)?' open':''}><summary><b>${esc(t.dept)}: ${name(t)}</b><span class="tag ${t.st==='Fixed'?'':'u'+t.urg}">${t.st==='Fixed'?'Fixed':U[t.urg]}</span><span>${esc(t.issue)}</span><span class="s">${t.st==='Fixed'?'took '+dur(t.fixed-t.at):dur(Date.now()-t.at)}</span><span class="s">${esc(t.st)}${t.who?', '+esc(t.who):', not assigned'}${t.more?`, ${t.more} more affected`:''}</span></summary>
-<div class="in">${t.detail?`<p>${esc(t.detail)}</p>`:''}<div class="row"><div><label for="st${t.id}">Status</label><select id="st${t.id}" data-st>${opts(ST,t.st)}</select></div><div><label for="wh${t.id}">Given to</label><input id="wh${t.id}" data-who value="${esc(t.who)}" placeholder="Person or team" maxlength="50"></div></div>
+<div class="in">${t.detail?`<p>${esc(t.detail)}</p>`:''}${is('admin','manager','repair')?`<div class="row"><div><label for="st${t.id}">Status</label><select id="st${t.id}" data-st>${opts(ST,t.st)}</select></div><div><label for="wh${t.id}">Given to</label><input id="wh${t.id}" data-who value="${esc(t.who)}" placeholder="Person or team" maxlength="50"></div></div>
 <div><label for="nt${t.id}">Add a note</label><input id="nt${t.id}" data-note maxlength="200" placeholder="For example: spare part ordered"></div>
-<div class="acts"><button class="b p" type="button" data-save>Save update</button><button class="b" type="button" data-del>Delete</button></div>
+<div class="acts"><button class="b p" type="button" data-save>Save update</button>${is('admin')?'<button class="b" type="button" data-del>Delete</button>':''}</div>`:''}
 <div><b>Report ${t.id}</b><ol>${t.log.map(x=>`<li>${when(x[0])}: ${esc(x[1])}</li>`).join('')}</ol></div></div></details>`).join('')||'<p style="padding:24px 0">No problems match. Change the search or filters.</p>'}
 function stats(){const l=live(),f=S.t.filter(t=>t.fixed).map(t=>t.fixed-t.at).sort((a,b)=>a-b),m=f.length?(f[(f.length-1)>>1]+f[f.length>>1])/2:0;return{l,stop:l.filter(t=>t.urg===3).length,un:l.filter(t=>!t.who).length,fix:f.length?dur(m):'–'}}
 const tally=(a,k)=>Object.entries(a.reduce((o,t)=>(o[k(t)]=(o[k(t)]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]);
 function drawStats(){const s=stats();$('nums').innerHTML=[[s.l.length,'Not fixed'],[s.stop,'Care stopped',s.stop],[s.un,'Not assigned'],[s.fix,'Typical time to fix']].map(x=>`<div class="${x[2]?'hot':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
 const b=tally(s.l,t=>t.dept),mx=b[0]?.[1]||1;$('bars').innerHTML=b.map(x=>`<div><span>${esc(x[0])}</span><i style="width:${x[1]/mx*100}%"></i><b>${x[1]}</b></div>`).join('')||'<p>None</p>';
 const c={};S.t.forEach(t=>{const k=t.dept+': '+t.item;c[k]=(c[k]||0)+1+t.more});$('top').innerHTML=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>`<li><b>${esc(x[0])}</b>: ${x[1]} ${x[1]===1?'person':'people'}</li>`).join('')}
+const cap=x=>x[0].toUpperCase()+x.slice(1);
 function left(){return Object.values(S.d.c).reduce((n,x)=>n+Math.max(0,x[0]-x[1]),0)}
-function drawDown(){const d=S.d,on=d.on,n=left();$('dn').hidden=!on;if(on)$('dntext').textContent='Records system marked as down since '+when(on)+' ('+dur(Date.now()-on)+'). Use the paper forms.';
+function drawDown(){const d=S.d,on=d.on,n=left();$('dtb').hidden=!is('admin','manager','repair','admissions');$('dn').hidden=!on;if(on)$('dntext').textContent=cap(sys('the records system'))+' marked as down since '+when(on)+' ('+dur(Date.now()-on)+'). Use the paper forms.';
 $('dth').textContent=on?'System is down: '+dur(Date.now()-on):'System is working';$('dtp').textContent=on?'Started '+when(on)+'.':n?n+' paper records still need to be entered.':'Start the clock when the system stops, so managers can see how long it lasted.';$('dtb').textContent=on?'System is back':'Mark system as down';
-for(const[k,a]of[['s1',S1],['s2',S2]])$(k).innerHTML=a.map((x,i)=>`<li><label><input type="checkbox" id="${k}-${i}" data-ck="${k}-${i}"${d.ck[k+'-'+i]?' checked':''}><span>${x}</span></label></li>`).join('');
-$('cnt').innerHTML=D.map((x,i)=>{const c=d.c[x]||[0,0];return`<tr><td>${esc(x)}</td><td><input type="number" min="0" id="c0-${i}" data-c="${i}-0" value="${c[0]}" aria-label="${esc(x)}: on paper"></td><td><input type="number" min="0" id="c1-${i}" data-c="${i}-1" value="${c[1]}" aria-label="${esc(x)}: entered"></td><td class="left" id="l${i}">${Math.max(0,c[0]-c[1])}</td></tr>`}).join('');
+for(const[k,a]of[['s1',S.cfg.steps.down],['s2',S.cfg.steps.back]])$(k).innerHTML=a.map((x,i)=>`<li><label><input type="checkbox" id="${k}-${i}" data-ck="${k}-${i}"${d.ck[k+'-'+i]?' checked':''}><span>${esc(x)}</span></label></li>`).join('');
+$('cnt').innerHTML=wards().map((x,i)=>{const c=d.c[x]||[0,0];return`<tr><td>${esc(x)}</td><td><input type="number" min="0" id="c0-${i}" data-c="${i}-0" value="${c[0]}" aria-label="${esc(x)}: on paper"></td><td><input type="number" min="0" id="c1-${i}" data-c="${i}-1" value="${c[1]}" aria-label="${esc(x)}: entered"></td><td class="left" id="l${i}">${Math.max(0,c[0]-c[1])}</td></tr>`}).join('');
 $('past').innerHTML=d.past.slice().reverse().map(p=>`<li>${when(p[0])}: ${dur(p[1]-p[0])}</li>`).join('')||'<li>None recorded</li>'}
-function draw(){drawNow();drawList();drawStats();drawDown();dup();drawHere();drawGate();drawHome()}
-function go(t){tab=t;for(const x of['home','report','problems','downtime','gate']){$(x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',x===t)}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{go(b.id.slice(2));history.replaceState(null,'','#'+b.id.slice(2))});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^(home|report|problems|downtime|gate)$/.test(h))go(h)});
+function draw(){drawNow();drawList();drawStats();drawDown();dup();drawHere();drawGate();drawHome();drawPage()}
+const tabs=()=>me?[...ROLE[me.role][1],...S.cfg.forms.filter(f=>is('admin',...f.who)).map(f=>'page-'+f.k)]:[];
+function go(t){if(!tabs().includes(t))t='home';if(t==='admin'&&tab!=='admin')setTimeout(()=>adm(at));tab=t;for(const x of[...ALL,'admin'])$(x).hidden=x!==t;$('page').hidden=!t.startsWith('page-');document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.id==='t-'+t));if(t.startsWith('page-'))drawPage(true)}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){go(b.id.slice(2));history.replaceState(null,'','#'+tab)}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)go(h)});
 const gtype=()=>document.querySelector('[name=gt]:checked').value,GF=['g-name','g-dept','g-item','g-ok','g-why','g-car','g-badge','g-bag','g-dir','g-card','g-pass'];
 function setGate(){const t=gtype(),q=t==='q',ot=t==='o',pt=ot||t==='p',out=pt&&$('g-dir').value==='out',bad=out&&(ot||$('g-pass').value==='no');
 const o=$('g-dir').options;o[0].text=ot?'Coming in':'Coming in, or being admitted';o[1].text=ot?'Leaving, but has no gate card':'Leaving the hospital';
-$('g-ptext').textContent=out?(ot?'With a card, find them in the list and tap Sign out.':'Every inpatient needs their own stamped gate pass from the records system, including a baby.'):'Give them a numbered gate card and write only its number. Do not write the patient\'s name.'+(ot?'':' If an outpatient is admitted, use the card they already have.');
+$('g-ptext').textContent=out?(ot?'With a card, find them in the list and tap Sign out.':sys('Every inpatient needs their own stamped gate pass from the records system, including a baby.')):'Give them a numbered gate card and write only its number. Do not write the patient\'s name.'+(ot?'':' If an outpatient is admitted, use the card they already have.');
 $('g-prow2').hidden=!pt;$('g-outbox').hidden=!out;$('g-stampbox').hidden=ot;$('g-help').hidden=!bad;$('g-pass').required=out&&!ot;
 $('g-namel').textContent=pt?(out?(ot?'Card number (if any)':'Gate pass number'+(bad?' (if any)':'')):'Gate card number'):q?'Taken out by':t==='c'?'Name or company':'Full name';
 $('g-name').required=!bad;$('g-deptl').textContent=q||out?'From ward or office':t==='p'?'Going to ward':'Going to';
 $('g-qrow').hidden=!q;$('g-prow').hidden=q||pt;$('g-item').required=$('g-ok').required=q;
 $('g-go').textContent=bad?'Record problem':q?'Sign equipment out':out?'Sign out':'Sign in';
-const w=$('g-why').value;$('g-why').innerHTML='<option value="">Choose…</option>'+opts(G[t][out?2:1],w)}
-const isLate=x=>Date.now()-x.at>LATE[x.t]*H;
+const w=$('g-why').value;$('g-why').innerHTML='<option value="">Choose…</option>'+opts(S.cfg.gate[t][out?'x':'r'],w)}
+const isLate=x=>{const l=S.cfg.gate[x.t].l;return l>0&&Date.now()-x.at>l*H};
 function drawHome(){const d=new Date(),h=d.getHours(),l=live(),a=S.g.filter(x=>!x.end);$('hello').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';$('today').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const stop=l.filter(t=>t.urg===3),un=l.filter(t=>t.urg<3&&!t.who),mi=S.m.filter(x=>!x.end),bad=a.filter(x=>x.bad),lt=a.filter(x=>!x.bad&&isLate(x)),inn=a.filter(x=>x.t!=='q'&&!x.bad).length;
-$('h-nums').innerHTML=[[l.length,'Problems not fixed'],[stop.length,'Care stopped',stop.length],[inn,'Signed in at the gate'],[mi.length,'Missing from a ward',mi.length]].map(x=>`<div class="${x[2]?'hot':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
+$('h-nums').innerHTML=[[l.length,'Problems not fixed'],[stop.length,'Care stopped',stop.length],...(is('admin','manager','gate','admissions')?[[inn,'Signed in at the gate']]:[]),...(is('repair')?[]:[[mi.length,'Missing from a ward',mi.length]])].map(x=>`<div class="${x[2]?'hot':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
 const row=(t,k,c,j)=>`<li><div><b>${esc(t)}</b><br><span class="${c?'late':'s'}">${esc(k)}</span></div><button class="b" type="button" data-jump="${j}">Open</button></li>`;
 $('h-att').innerHTML=[...mi.map(x=>row(x.dept+', '+x.bed,'Patient missing from the ward',1,'gate')),...stop.map(t=>row(t.dept+': '+t.item+(t.where?', '+t.where:''),'Care stopped, '+t.st.toLowerCase(),1,'problems')),...bad.map(x=>row(x.name+', '+x.dept,'No stamped pass or card',1,'gate')),...un.map(t=>row(t.dept+': '+t.item+(t.where?', '+t.where:''),'Not assigned to anyone',0,'problems')),...lt.map(x=>row((x.t==='q'?x.item:x.name)+', '+x.dept,x.t==='q'?'Equipment not returned yet':'Signed in for '+dur(Date.now()-x.at),0,'gate'))].slice(0,8).join('')||'<li>Nothing needs attention.</li>';
 for(const[i,n]of[['b-problems',l.length],['b-gate',mi.length+bad.length]]){$(i).hidden=!n;$(i).textContent=n}}
@@ -317,23 +329,22 @@ function drawMiss(){const m=S.m.filter(x=>!x.end);$('m-box').hidden=!m.length;$(
 $('g-watch').hidden=!m.length;$('g-watch').textContent='Could this be the missing patient? '+m.map(x=>x.dept+', '+x.bed+(x.look?' ('+x.look+')':'')).join('; ')}
 function drawGate(){drawMiss();const a=S.g.filter(x=>!x.end),inn=a.filter(x=>x.t!=='q'&&!x.bad),pp=a.filter(x=>x.bad),day=new Date().toDateString(),out=a.filter(x=>x.t==='q'),n=k=>inn.filter(x=>x.t===k).length,lt=inn.filter(isLate).length;
 $('g-nums').innerHTML=[[inn.length,'Signed in now'],[n('v'),'Visitors'],[S.g.filter(x=>PT(x)&&x.end&&new Date(x.end).toDateString()===day).length,'Patients left today'],[lt,'Stayed too long',lt],[out.length,'Equipment outside']].map(x=>`<div class="${x[2]?'hot':''}"><b>${x[0]}</b>${x[1]}</div>`).join('');
-$('g-inh').textContent=inn.length+(inn.length===1?' person':' people')+' signed in';const q=norm($('g-q').value),hit=x=>!q||norm([x.name,x.dept,x.car,x.badge,G[x.t][0]].join(' ')).includes(q);
-const li=(x,b)=>`<li><div><b>${esc(x.t==='q'?x.item:x.name)}</b><br>${x.t==='q'?'From '+esc(x.dept)+', with '+esc(x.name):G[x.t][0]+', '+esc(x.dept)}<br><span class="s">${esc(x.why)}${x.badge?', badge '+esc(x.badge):''}${x.car?', '+esc(x.car):''}${x.bag?', '+esc(x.bag):''}${x.ok?', approved by '+esc(x.ok):''}</span><br><span class="${isLate(x)?'late':'s'}">${dur(Date.now()-x.at)}${isLate(x)?', check on this':''}</span></div><div style="display:grid;gap:6px">${x.t==='p'?`<button class="b" type="button" data-go="out" data-id="${x.id}">${x.bad?'Has stamped pass':'Sign out'}</button>`:''}${x.t==='p'&&!x.bad?'':`<button class="b" type="button" data-g="${x.id}">${b}</button>`}${x.t==='o'&&!x.bad?`<button class="b" type="button" data-go="in" data-id="${x.id}">Admitted</button>`:''}</div></li>`;
+$('g-inh').textContent=inn.length+(inn.length===1?' person':' people')+' signed in';const q=norm($('g-q').value),hit=x=>!q||norm([x.name,x.dept,x.car,x.badge,GN[x.t]].join(' ')).includes(q);
+const li=(x,b)=>`<li><div><b>${esc(x.t==='q'?x.item:x.name)}</b><br>${x.t==='q'?'From '+esc(x.dept)+', with '+esc(x.name):GN[x.t]+', '+esc(x.dept)}<br><span class="s">${esc(x.why)}${x.badge?', badge '+esc(x.badge):''}${x.car?', '+esc(x.car):''}${x.bag?', '+esc(x.bag):''}${x.ok?', approved by '+esc(x.ok):''}</span><br><span class="${isLate(x)?'late':'s'}">${dur(Date.now()-x.at)}${isLate(x)?', check on this':''}</span></div><div style="display:grid;gap:6px">${x.t==='p'?`<button class="b" type="button" data-go="out" data-id="${x.id}">${x.bad?'Has stamped pass':'Sign out'}</button>`:''}${x.t==='p'&&!x.bad?'':`<button class="b" type="button" data-g="${x.id}">${b}</button>`}${x.t==='o'&&!x.bad?`<button class="b" type="button" data-go="in" data-id="${x.id}">Admitted</button>`:''}</div></li>`;
 $('g-in').innerHTML=inn.filter(hit).sort((x,y)=>isLate(y)-isLate(x)||x.at-y.at).map(x=>li(x,'Sign out')).join('')||'<li>No one matches.</li>';
 $('g-pbox').hidden=!pp.length;$('g-pp').innerHTML=pp.map(x=>li(x,'Left, ward told')).join('');
 $('g-out').innerHTML=out.map(x=>li(x,'Returned')).join('')||'<li>None</li>';
-$('g-done').innerHTML=S.g.filter(x=>x.end).sort((x,y)=>y.end-x.end).slice(0,100).map(x=>`<li><div><b>${esc(x.t==='q'?x.item:x.name)}</b>, ${esc(x.dept)}<br><span class="s">${PT(x)?esc(x.why)+', left '+when(x.end)+(x.bad?', no stamped pass or card, ward told':x.num?', gate pass '+esc(x.num):''):(x.t==='q'?'Out':'In')+' '+when(x.at)+', '+(x.t==='q'?'back':'out')+' '+when(x.end)}</span></div></li>`).join('')||'<li>None yet</li>'}
-const F=['item','dept','where','issue','detail','by','role'];
+$('g-done').innerHTML=S.g.filter(x=>x.end).sort((x,y)=>y.end-x.end).slice(0,100).map(x=>`<li><div><b>${esc(x.t==='q'?x.item:x.name)}</b>, ${esc(x.dept)}<br><span class="s">${PT(x)?esc(x.why)+', left '+when(x.end)+(x.bad?', no stamped pass or card, ward told':x.num?', gate pass '+esc(x.num):''):(x.t==='q'?'Out':'In')+' '+when(x.at)+', '+(x.t==='q'?'back':'out')+' '+when(x.end)}${x.sb?', recorded by '+esc(x.sb)+(x.eb&&x.eb!==x.sb?' and '+esc(x.eb):''):''}</span></div></li>`).join('')||'<li>None yet</li>'}
+const F=['item','dept','where','issue','detail'];
 const draft=()=>{try{localStorage.setItem(KD,JSON.stringify({type:type(),urg:document.querySelector('[name=urg]:checked').value,...Object.fromEntries(F.map(i=>[i,$(i).value]))}))}catch{}};
 $('f').addEventListener('input',()=>{dup();drawHere();draft()});
 $('herel').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('item').value=b.dataset.n;$('where').value=b.dataset.w;dup();drawHere();draft();$('issue').focus()};
-document.querySelectorAll('[name=type]').forEach(r=>r.onchange=()=>{$('item').value='';setType();dup();drawHere();draft()});
+$('types').onchange=()=>{$('item').value='';setType();dup();drawHere();draft()};
 const clear=()=>{for(const i of['item','where','issue','detail'])$(i).value='';$('u2').checked=true;dup();drawHere();draft()};
-$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();if(!v('item')||!v('by')){say('Please fill in the name fields.');return}
-const by=v('by')+', '+v('role'),at=Date.now(),id=S.n;
+$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();if(!v('item'))return;
+const by=me.name+(me.job?', '+me.job:''),at=Date.now(),id=S.n;
 act('Report '+id+' sent.',()=>{S.n++;S.t.push({id,type:type(),item:v('item'),where:v('where'),dept:v('dept'),issue:v('issue'),urg:+document.querySelector('[name=urg]:checked').value,detail:v('detail'),by,at,st:'New',who:'',more:0,fixed:null,log:[[at,'Reported by '+by]]})});clear()};
-$('dup').onclick=e=>{const id=+e.target.dataset.more;if(!id)return;const by=$('by').value.trim();if(!by){$('by').focus();say('Enter your name first, then add yourself.');return}
-act('Added you to report '+id+'.',()=>{const t=S.t.find(t=>t.id===id);t.more++;t.log.push([Date.now(),by+', '+$('role').value+' has the same problem'])});clear()};
+$('dup').onclick=e=>{const id=+e.target.dataset.more;if(!id)return;act('Added you to report '+id+'.',()=>{const t=S.t.find(t=>t.id===id);t.more++;t.log.push([Date.now(),me.name+' has the same problem'])});clear()};
 $('list').addEventListener('toggle',e=>{const id=+e.target.dataset.id;e.target.open?open.add(id):open.delete(id)},true);
 $('list').onclick=e=>{const el=e.target.closest('.tk');if(!el)return;const id=+el.dataset.id,t=S.t.find(t=>t.id===id);
 if('del'in e.target.dataset)act('Report '+id+' deleted.',()=>S.t=S.t.filter(x=>x!==t));
@@ -349,7 +360,7 @@ const has=c=>c&&S.g.find(x=>!x.end&&PT(x)&&x.card&&norm(x.card)===norm(c));
 if((!n&&!bad)||(t==='q'&&(!v('g-item')||!v('g-ok')))){say('Please fill in the empty boxes.');return}
 const base={t,dept:v('g-dept'),why:v('g-why'),car:v('g-car').toUpperCase()};
 if(pt&&!out){const o=has(n);if(o&&!(t==='p'&&o.t==='o')){say('Card '+n+' is already in use.');return}
-act(o?'Card '+n+' is now an inpatient. A stamped pass is needed to leave.':G[t][0]+' signed in, card '+n+'.',()=>{if(o)Object.assign(o,base,{car:base.car||o.car});else S.g.push({...base,id:S.gn++,card:n,name:'Card '+n,at:T0,end:null})})}
+act(o?'Card '+n+' is now an inpatient. A stamped pass is needed to leave.':GN[t]+' signed in, card '+n+'.',()=>{if(o)Object.assign(o,base,{car:base.car||o.car});else S.g.push({...base,id:S.gn++,card:n,name:'Card '+n,at:T0,end:null})})}
 else if(out){const c=t==='p'?v('g-card'):n,o=has(c)||(t==='p'&&link&&S.g.find(x=>x.id===link&&!x.end));if(t==='p'&&c&&!o){say('Card '+c+' is not signed in. Check the number, or leave it empty.');return}
 if(t==='o'&&o){say('Card '+c+' is in the list. '+(o.t==='p'?'It belongs to an inpatient, who needs a stamped pass.':'Sign them out there.'));return}
 const used=t==='p'&&n&&S.g.find(x=>x.t==='p'&&x.end&&norm(x.num||'')===norm(n));if(used&&!bad){say('Pass '+n+' was already used on '+when(used.end)+'. Call the ward.');return}
@@ -361,27 +372,119 @@ const id=+e.target.dataset.g;if(!id)return;const x=S.g.find(x=>x.id===id);act(x.
 $('g-q').addEventListener('input',drawGate);
 $('mf').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();act('The gate has been alerted.',()=>S.m.push({id:S.gn++,dept:v('m-dept'),bed:v('m-bed'),risk:+v('m-risk'),look:v('m-look'),at:Date.now(),end:null}));for(const i of['m-dept','m-bed','m-look'])$(i).value='';$('m-d').open=false};
 $('m-list').onclick=e=>{const id=+e.target.dataset.m;if(id)act('Alert closed.',()=>S.m.find(x=>x.id===id).end=Date.now())};
-$('g-copy').onclick=async()=>{const a=S.g.filter(x=>!x.end&&x.t!=='q'),x='Signed in at the hospital, '+when(Date.now())+': '+a.length+'\n'+a.map(x=>x.name+', '+G[x.t][0]+', '+x.dept+', in since '+when(x.at)).join('\n');try{await clip(x);say('List copied.')}catch{say('Copying was blocked by the browser.')}};
-$('undo').onclick=()=>{if(back){apply(S,back);back=null;save();draw();$('toast').hidden=true}};
+$('g-copy').onclick=async()=>{const a=S.g.filter(x=>!x.end&&x.t!=='q'),x='Signed in at the hospital, '+when(Date.now())+': '+a.length+'\n'+a.map(x=>x.name+', '+GN[x.t]+', '+x.dept+', in since '+when(x.at)).join('\n');try{await clip(x);say('List copied.')}catch{say('Copying was blocked by the browser.')}};
+$('undo').onclick=()=>{if(back){const c=back.some(o=>o.c==='cfg');apply(S,back);back=null;save();if(c){applyCfg();if(tab==='admin')adm(at)}draw();$('toast').hidden=true}};
 $('dtb').onclick=()=>S.d.on?act('Downtime ended. Now enter the paper records.',()=>{S.d.past.push([S.d.on,Date.now()]);S.d.on=null}):act('Downtime started.',()=>{S.d.on=Date.now();S.d.ck={};});
-$('downtime').addEventListener('change',e=>{const k=e.target.dataset;if(k.ck){S.d.ck[k.ck]=e.target.checked;save()}if(k.c){const[i,j]=k.c.split('-').map(Number),c=S.d.c[D[i]]||=[0,0];c[j]=Math.max(0,Math.floor(+e.target.value||0));e.target.value=c[j];$('l'+i).textContent=Math.max(0,c[0]-c[1]);save();if(!S.d.on)$('dtp').textContent=left()?left()+' paper records still need to be entered.':'All paper records are entered.'}});
+$('downtime').addEventListener('change',e=>{const k=e.target.dataset;if(k.ck){S.d.ck[k.ck]=e.target.checked;save()}if(k.c){const[i,j]=k.c.split('-').map(Number),c=S.d.c[wards()[i]]||=[0,0];c[j]=Math.max(0,Math.floor(+e.target.value||0));e.target.value=c[j];$('l'+i).textContent=Math.max(0,c[0]-c[1]);save();if(!S.d.on)$('dtp').textContent=left()?left()+' paper records still need to be entered.':'All paper records are entered.'}});
 $('copy').onclick=async()=>{const s=stats(),x=`Hospital Ops Desk, ${when(Date.now())}\nNot fixed: ${s.l.length}\nCare stopped: ${s.stop}\nNot assigned: ${s.un}\nTypical time to fix: ${s.fix}\n\n`+s.l.map(t=>`${t.id} ${t.dept}, ${t.item}${t.where?' ('+t.where+')':''}: ${t.issue}. ${U[t.urg]}. ${t.st}${t.who?', '+t.who:''}. Open ${dur(Date.now()-t.at)}`).join('\n');try{await clip(x);say('Summary copied. Paste it into an email or WhatsApp.')}catch{say('Copying was blocked by the browser.')}};
-$('g-dept').innerHTML='<option value="">Choose…</option>'+opts(D);$('m-dept').innerHTML='<option value="">Choose…</option>'+opts(D.slice(0,6).filter(x=>x!=='Outpatient'));setGate();try{const d=JSON.parse(localStorage.getItem(KG));if(d){$('gt-'+d.t).checked=true;setGate();GF.forEach(i=>{if(d[i])$(i).value=d[i]});setGate()}}catch{}
-setType();try{const d=JSON.parse(localStorage.getItem(KD));if(d){$('ty-'+d.type).checked=true;setType();$('u'+d.urg).checked=true;F.forEach(i=>{if(d[i])$(i).value=d[i]})}}catch{}
-draw();const h0=location.hash.slice(1);if(/^(report|problems|downtime|gate)$/.test(h0))go(h0);
 let ver=-1,busy=false,again=false,late=false;
 const typing=()=>[...document.querySelectorAll('#list input,#cnt input')].some(e=>e===document.activeElement||e.value!==e.defaultValue)||[...document.querySelectorAll('#list select')].some(e=>e===document.activeElement||e.value!==e.querySelector('[selected]')?.value);
 const net=(ok,n)=>{$('sub').className=ok?'ok':'off';$('sub').textContent=ok?'Connected. Works without internet.':'Not connected. '+(n?n+(n===1?' change is':' changes are')+' saved on this computer and will be sent':'You can keep working, and changes will be sent')+' when the connection returns. Do not close this page.'};
-async function sync(){if(!NET)return;if(busy){again=true;return}busy=true;const sent=JSON.parse(JSON.stringify(S)),ops=diff(JSON.parse(base),sent);
-try{let code='';try{code=localStorage.getItem('ops-code')||''}catch{}
-const r=await fetch('/api/sync',{method:'POST',headers:{'Content-Type':'application/json','X-Code':code},body:JSON.stringify({v:ver,ops}),signal:AbortSignal.timeout(8000)});
-if(r.status===401||r.status===429){$('lock').hidden=false;$('lerr').textContent=r.status===429?'Too many tries. Wait one minute.':code?'That code is not correct.':'';throw 0}
-if(!r.ok)throw 0;const d=await r.json();$('lock').hidden=true;
-if(d.s){const mine=diff(sent,S);base=JSON.stringify(d.s);ver=d.v;S=apply(d.s,mine);try{localStorage.setItem(K,JSON.stringify(S));localStorage.setItem(KB,base)}catch{}late=true}
+const call=async(w,b={},ms=8000)=>{const r=await fetch('/api/'+w,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:AbortSignal.timeout(ms)});let d={};try{d=await r.json()}catch{}return{ok:r.ok,status:r.status,...d}};
+const pending=()=>NET&&me?diff(JSON.parse(base),S).length:0;
+async function sync(){if(!NET||!me||!$('lock').hidden)return;if(busy){again=true;return}busy=true;const id=me.id,sent=JSON.parse(JSON.stringify(S)),ops=diff(JSON.parse(base),sent);
+try{const d=await call('sync',{v:ver,ops});if(!me||me.id!==id){busy=false;return}
+if(d.status===401){busy=false;return lock('login','Please sign in again. Your work on this page is kept.')}
+if(d.status===403&&d.me){me=d.me;busy=false;return lock('change')}
+if(!d.ok)throw 0;const role=me.role;me=d.me;
+if(d.s){const mine=diff(sent,S),c0=JSON.stringify(S.cfg);base=JSON.stringify(d.s);ver=d.v;S=apply(d.s,mine);try{keep()}catch{}late=true;if(c0!==JSON.stringify(S.cfg)||role!==me.role)applyCfg()}
+if(d.denied)say('Some changes were not saved. Your account may not allow them, or a box was left empty.');
 if(late&&!typing()){draw();late=false}net(true)}catch{net(false,ops.length)}busy=false;if(again){again=false;sync()}}
-$('lf').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('ops-code',$('code').value.trim())}catch{}$('code').value='';sync()};
-if(NET){$('sub').textContent='Connecting…';sync();setInterval(sync,4000)}
+
+// ---------- Signing in
+function lock(how,msg=''){const f=$('lf'),x=(id,l,t='text',ac='off')=>`<div><label for="${id}">${l}</label><input id="${id}" type="${t}" autocomplete="${ac}" required maxlength="200"${t==='password'&&id!=='l-pass'&&id!=='l-old'?' minlength="8"':''}></div>`;
+const T={wait:['Set up the main computer first','<p>The Admin account must be created in the app on the main computer. Then open this page again.</p>'],
+setup:['Create the Admin account','<p class="s">You will be the Admin. You can add everyone else and change all the settings.</p>'+x('l-name','Your name','text','name')+x('l-user','Choose a username','text','username')+x('l-new','Choose a password','password','new-password')+x('l-new2','Type the password again','password','new-password')+'<p class="s">Use at least 8 characters. Keep it safe, and do not share it.</p>'],
+login:['Sign in',x('l-user','Username','text','username')+x('l-pass','Password','password','current-password')],
+change:['Choose your own password','<p class="s">Your current password was given to you by the Admin.</p>'+x('l-old','Current password','password','current-password')+x('l-new','New password','password','new-password')+x('l-new2','Type the new password again','password','new-password')],
+pass:['Change password',x('l-old','Current password','password','current-password')+x('l-new','New password','password','new-password')+x('l-new2','Type the new password again','password','new-password')]}[how];
+f.dataset.how=how;f.innerHTML=`<h2>${T[0]}</h2>${T[1]}<p id="lerr" class="late" role="alert">${esc(msg)}</p>${how==='wait'?'':`<div class="acts"><button class="b p" type="submit">${{setup:'Create account',login:'Sign in'}[how]||'Save password'}</button>${how==='pass'?'<button class="b" type="button" id="l-no">Cancel</button>':''}</div>`}`;
+$('lock').hidden=false;f.querySelector('input')?.focus()}
+$('lf').onclick=e=>{if(e.target.id==='l-no')$('lock').hidden=true};
+$('lf').onsubmit=async e=>{e.preventDefault();const how=e.target.dataset.how,v=i=>$(i)?.value||'',b=e.target.querySelector('[type=submit]');if($('l-new2')&&v('l-new')!==v('l-new2')){$('lerr').textContent='The two passwords are not the same.';return}
+b.disabled=true;let d;try{d=await call(how==='setup'?'setup':how==='login'?'login':'password',how==='setup'?{name:v('l-name'),user:v('l-user'),password:v('l-new')}:how==='login'?{user:v('l-user'),password:v('l-pass')}:{old:v('l-old'),password:v('l-new')})}catch{d={error:'The main computer did not answer. Try again.'}}b.disabled=false;
+if(!d.ok){$('lerr').textContent=d.error||'That did not work. Try again.';return}enter(d.me);if(how==='setup'||how==='pass')say(how==='setup'?'Welcome. Open Settings to add people, wards and equipment.':'Password changed.')};
+function enter(m){const same=me&&me.id===m.id;me=m;$('lf').innerHTML='';if(m.change)return lock('change');$('lock').hidden=true;
+if(!same){S=blank();base=JSON.stringify(blank());ver=-1;try{const a=JSON.parse(localStorage.getItem(K+':'+m.id)),b=localStorage.getItem(KB+':'+m.id);if(a&&b&&a.cfg&&JSON.parse(b).cfg){S=a;base=b}}catch{}back=null;open.clear()}
+seen=Date.now();applyCfg();draw();go(same?tab:'home');sync()}
+async function leave(msg){const n=pending();if(n&&!msg){say(n+(n===1?' change is':' changes are')+' not sent yet. Wait until this computer is connected, then sign out.');return}
+try{await call('logout')}catch{}if(!n)try{for(const k of[K+':'+me.id,KB+':'+me.id,KD,KG])localStorage.removeItem(k)}catch{}
+me=null;S=blank();base=JSON.stringify(blank());back=null;$('toast').hidden=true;document.querySelectorAll('main input,main textarea').forEach(e=>{if(!/radio|checkbox/.test(e.type))e.value=''});$('ad').innerHTML='';lock('login',msg||'')}
+$('b-out').onclick=()=>leave();$('b-pass').onclick=()=>lock('pass');
+let seen=Date.now();for(const x of['pointerdown','keydown','wheel'])addEventListener(x,()=>seen=Date.now(),{passive:true});
+setInterval(()=>{const m=S.cfg.names.idle;if(NET&&me&&m&&Date.now()-seen>m*6e4&&!pending()&&$('lock').hidden)leave('You were signed out because this computer was not used for '+m+' minutes.')},2e4);
+
+// ---------- Settings that the Admin can change
+function applyCfg(){const c=S.cfg,w=wards(),b=c.wards.filter(x=>x.b).map(x=>x.n);
+$('appn').textContent=c.names.app;document.title=c.names.app;$('hosp').textContent=c.names.hospital;document.querySelectorAll('.sy').forEach(e=>{e.dataset.o||=e.textContent;e.textContent=cap(sys(e.dataset.o))});
+const k=document.querySelector('[name=type]:checked')?.value,on=c.types.some(t=>t.k===k)?k:c.types[0].k;
+$('types').innerHTML=c.types.map(t=>`<label><input type="radio" name="type" id="ty-${t.k}" value="${t.k}"${t.k===on?' checked':''}>${esc(sys(t.n))}<small>${esc(t.h)}</small></label>`).join('');
+fill('dept',pickOne+opts(w));fill('fd','<option value="">All</option>'+opts([...new Set([...w,...S.t.map(t=>t.dept)])]));fill('g-dept',pickOne+opts(w));fill('m-dept',pickOne+opts(b.length?b:w));
+fill('ft','<option value="">All</option>'+c.types.map(t=>`<option value="${t.k}">${esc(sys(t.n))}</option>`).join(''));
+$('fnav').innerHTML=c.forms.filter(f=>is('admin',...f.who)).map(f=>`<button role="tab" id="t-page-${f.k}" aria-controls="page" aria-selected="${tab==='page-'+f.k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span>${esc(f.n)}</span></button>`).join('');
+if(me){const t=tabs();for(const x of[...ALL,'admin'])$('t-'+x).hidden=!t.includes(x);document.querySelectorAll('[data-r]').forEach(e=>e.hidden=!is(...e.dataset.r.split(' ')));$('me-name').textContent=me.name;$('me-role').textContent=ROLE[me.role][0];$('as-me').textContent='This will be sent as '+me.name+(me.job?', '+me.job:'')+'.';if(!t.includes(tab))go('home')}
+$('b-out').hidden=$('b-pass').hidden=!NET;$('asl').hidden=NET;setType();setGate()}
+if(!NET){$('as').innerHTML=Object.entries(ROLE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');$('as').onchange=()=>{me.role=$('as').value;me.job=ROLE[me.role][0];applyCfg();draw()}}
+
+const lin=id=>[...new Set($(id).value.split('\n').map(x=>x.trim()).filter(Boolean))],ta=(id,l,a,h='')=>`<div><label for="${id}">${l} <small>One on each line. ${h}</small></label><textarea id="${id}" rows="8">${esc(a.join('\n'))}</textarea></div>`,
+inp=(id,l,v='',more='')=>`<div><label for="${id}">${l}</label><input id="${id}" value="${esc(v)}" maxlength="80" ${more}></div>`,sel=(id,l,o,v)=>`<div><label for="${id}">${l}</label><select id="${id}">${o.map(([k,n])=>`<option value="${esc(k)}"${k===v?' selected':''}>${esc(n)}</option>`).join('')}</select></div>`,
+btn=(t='Save')=>`<div class="acts"><button class="b p" type="submit">${t}</button></div>`,setCfg=(k,v,m='Saved.')=>{act(m,()=>S.cfg[k]=v);applyCfg();draw()},sk=()=>'x'+uid().slice(0,10);
+const AD={people:'People',wards:'Wards and offices',devices:'Equipment',types:'Problem types',gate:'Gate',steps:'Downtime steps',pages:'Your own pages',names:'Names',activity:'Activity'};let at='people',pick={};
+$('ad-nav').innerHTML=Object.entries(AD).map(([k,v])=>`<button type="button" data-a="${k}">${v}</button>`).join('');
+$('ad-nav').onclick=e=>{const k=e.target.dataset.a;if(k){pick={};adm(k)}};
+const roleOpts=Object.entries(ROLE).map(([k,v])=>[k,v[0]]);
+async function adm(k){at=k;if(!is('admin'))return;document.querySelectorAll('#ad-nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===k));const f=$('ad'),c=S.cfg;let h='';
+if(k==='wards')h=ta('a-b','Wards with beds',c.wards.filter(w=>w.b).map(w=>w.n),'Inpatients stay here.')+ta('a-o','Other departments and offices',c.wards.filter(w=>!w.b).map(w=>w.n))+'<p class="s">Renaming a ward does not change old records.</p>'+btn();
+if(k==='devices'){const ty=c.types.filter(t=>t.d);if(!ty.length)h='<p>No problem type uses an equipment list. Change that in Problem types.</p>';else{pick.w=wards().includes(pick.w)?pick.w:wards()[0];pick.t=ty.some(t=>t.k===pick.t)?pick.t:ty[0].k;h='<div class="row">'+sel('a-w','Ward or office',wards().map(w=>[w,w]),pick.w)+sel('a-t','Type',ty.map(t=>[t.k,t.n]),pick.t)+'</div>'+ta('a-d','Equipment there',(c.devices[pick.w]?.[pick.t]||[]).map(x=>x.replace('|',', ')),'If there are several, add which one after a comma: Patient monitor, Bed 4')+btn()}}
+if(k==='types'){const t=pick.k==='new'?{k:'new',n:'',h:'',l:'Device name',d:true,items:[],issues:['Other']}:c.types.find(t=>t.k===pick.k)||c.types[0];pick.k=t.k;h=sel('a-k','Problem type',[...c.types.map(t=>[t.k,t.n]),['new','Add a new type…']],t.k)+'<div class="row">'+inp('a-n','Name',t.n,'required')+inp('a-h','Short description',t.h)+'</div>'+inp('a-l','What staff type in, for example Device name',t.l,'required')+`<label class="chk"><input type="checkbox" id="a-e"${t.d?' checked':''}>Has an equipment list for each ward or office</label><div class="row">`+ta('a-i','Suggested names',t.items)+ta('a-s','What can be wrong',t.issues)+'</div>'+`<div class="acts"><button class="b p" type="submit">Save</button>${t.k!=='new'&&c.types.length>1?'<button class="b" type="button" data-x="type">Remove this type</button>':''}</div>`}
+if(k==='gate'){const g=pick.g||='v',x=c.gate[g];h=sel('a-g','Who or what',Object.entries(GN),g)+'<div class="row">'+ta('a-r',x.x?'Reasons for coming in':'Reasons',x.r)+(x.x?ta('a-x','Reasons for leaving',x.x):'<div></div>')+'</div>'+inp('a-m','Flag as staying too long after (hours, 0 for never)',x.l,'type="number" min="0" max="10000" required')+btn()}
+if(k==='steps')h=ta('a-down','While the system is down',c.steps.down)+ta('a-back','When it comes back',c.steps.back)+'<p class="s">Hospital management should approve these steps.</p>'+btn();
+if(k==='names')h=inp('a-app','Name of this app',c.names.app,'required')+inp('a-hos','Name of the hospital',c.names.hospital)+inp('a-sys','What staff call the hospital records system',c.names.system==='the records system'?'':c.names.system,'placeholder="the records system"')+inp('a-idle','Sign people out after this many minutes without use (0 for never)',c.names.idle,'type="number" min="0" max="720" required')+btn();
+if(k==='pages'){const p=pick.d||=(()=>{const f=c.forms.find(f=>f.k===pick.k);return f?JSON.parse(JSON.stringify(f)):{k:'new',n:'',who:['manager'],fields:[{k:sk(),l:'',t:'text',req:true,o:[]}]}})();h='<p class="s">Make a simple page for anything else you want to record, such as a cleaning check, key register or ambulance log. Do not ask for patient names or illnesses.</p>'+sel('a-k','Page',[...c.forms.map(f=>[f.k,f.n]),['new','Add a new page…']],p.k)+inp('a-n','Name of the page',p.n,'required')+'<fieldset><legend>Who can use it <small>The Admin always can.</small></legend><div class="acts" style="gap:18px">'+roleOpts.slice(1).map(([r,n])=>`<label class="chk"><input type="checkbox" data-who value="${r}"${p.who.includes(r)?' checked':''}>${n}</label>`).join('')+'</div></fieldset><div><b>Boxes to fill in</b>'+p.fields.map((x,i)=>`<div class="fr" data-i="${i}"><input data-l value="${esc(x.l)}" placeholder="For example: Room cleaned" aria-label="Box ${i+1} name" maxlength="80"><select data-t aria-label="Box ${i+1} type">${[['text','Short text'],['long','Long text'],['number','Number'],['date','Date'],['choice','Choose from a list'],['yesno','Yes or no']].map(([k,n])=>`<option value="${k}"${k===x.t?' selected':''}>${n}</option>`).join('')}</select><label class="chk"><input type="checkbox" data-q${x.req?' checked':''}>Required</label><button class="b" type="button" data-x="field">Remove</button>${x.t==='choice'?`<input data-o value="${esc(x.o.join(', '))}" placeholder="Choices, separated by commas" aria-label="Box ${i+1} choices">`:''}</div>`).join('')+`<div class="acts" style="margin-top:10px"><button class="b" type="button" data-x="add">Add a box</button></div></div><div class="acts"><button class="b p" type="submit">Save page</button>${p.k!=='new'?'<button class="b" type="button" data-x="page">Remove this page</button>':''}</div>`}
+if(k==='people'||k==='activity'){if(!NET){f.innerHTML=k==='people'?'<h3>People</h3><p>Accounts work in the installed app. There, the Admin adds each person and chooses what they can use. In this demo, use “View the demo as” in the side menu to see each kind of account.</p>':'<h3>Activity</h3><p>In the installed app, this shows who signed in and who changed what.</p>';return}
+f.innerHTML='<p>Loading…</p>';let d;try{d=await call(k==='people'?'users':'activity',{do:'list'})}catch{d={}}if(at!==k)return;if(!d.ok){f.innerHTML='<p>'+esc(d.error||'The main computer did not answer. Try again.')+'</p>';return}
+if(k==='activity')h='<h3>Latest activity</h3><div style="overflow-x:auto"><table class="pv"><thead><tr><th>Time</th><th>Who</th><th>What</th></tr></thead><tbody>'+d.list.map(x=>`<tr><td>${when(x.at)}</td><td>${esc(x.who)}</td><td>${esc(x.what)}</td></tr>`).join('')+'</tbody></table></div>';else{people=d.users;h=peopleHtml()}}
+f.innerHTML=h}
+let people=[];const peopleHtml=()=>'<h3>Add a person</h3><div class="row">'+inp('a-pn','Name','','required')+inp('a-pj','Job','','placeholder="For example: Nurse"')+'</div><div class="row">'+inp('a-pu','Username','','required autocapitalize="none" spellcheck="false"')+sel('a-pr','What they can use',roleOpts,'ward')+'</div>'+inp('a-pp','First password','','required minlength="8" autocomplete="off" spellcheck="false"')+'<p class="s">Give them this password in person. They must choose their own the first time they sign in.</p><p class="late" id="a-err" role="alert"></p>'+btn('Add person')+`<div><h3>People (${people.length})</h3>${people.map(u=>`<div class="pp" data-u="${esc(u.id)}"><div><b>${esc(u.name)}</b> <span class="s">${esc(u.user)}${u.job?', '+esc(u.job):''}${u.id===me.id?', you':''}${u.active?'':', account off'}${u.change?', has not chosen a password yet':''}</span></div><div class="acts"><select data-role aria-label="What ${esc(u.name)} can use" style="width:auto">${roleOpts.map(([k,n])=>`<option value="${k}"${k===u.role?' selected':''}>${n}</option>`).join('')}</select>${u.id===me.id?'':`<button class="b" type="button" data-x="reset">Reset password</button><button class="b" type="button" data-x="${u.active?'off':'on'}">${u.active?'Turn account off':'Turn account on'}</button>`}</div><div class="row" data-rp hidden><input aria-label="New password for ${esc(u.name)}" placeholder="New first password" minlength="8" autocomplete="off"><button class="b" type="button" data-x="doreset">Set password</button></div></div>`).join('')}</div>`;
+async function person(b,ok){let d;try{d=await call('users',b)}catch{d={error:'The main computer did not answer. Try again.'}}if(!d.ok){$('a-err').textContent=d.error;say(d.error);adm('people');return false}people=d.users;$('ad').innerHTML=peopleHtml();say(ok);return true}
+const readPage=()=>{const p=pick.d;p.n=$('a-n').value.trim();p.who=[...$('ad').querySelectorAll('[data-who]:checked')].map(e=>e.value);$('ad').querySelectorAll('.fr').forEach(e=>{const x=p.fields[e.dataset.i];x.l=e.querySelector('[data-l]').value.trim();x.t=e.querySelector('[data-t]').value;x.req=e.querySelector('[data-q]').checked;const o=e.querySelector('[data-o]');if(o)x.o=o.value.split(',').map(v=>v.trim()).filter(Boolean)});return p};
+$('ad').onchange=e=>{const i=e.target.id;if(i==='a-w'||i==='a-t'){pick={w:$('a-w').value,t:$('a-t').value};adm('devices')}if(i==='a-k'){pick={k:e.target.value};adm(at)}if(i==='a-g'){pick={g:e.target.value};adm('gate')}if('t'in e.target.dataset&&at==='pages'){readPage();adm('pages')}
+if('role'in e.target.dataset)person({do:'update',id:e.target.closest('[data-u]').dataset.u,role:e.target.value},'Saved.')};
+$('ad').onclick=e=>{const x=e.target.dataset.x;if(!x)return;const u=e.target.closest('[data-u]')?.dataset.u;
+if(x==='off'||x==='on')person({do:'update',id:u,active:x==='on'},x==='on'?'Account turned on.':'Account turned off.');
+if(x==='reset'){const p=e.target.closest('.pp').querySelector('[data-rp]');p.hidden=!p.hidden;p.querySelector('input').focus()}
+if(x==='doreset')person({do:'reset',id:u,password:e.target.previousElementSibling.value},'Password reset. Give it to them in person.');
+if(x==='type'){const k=pick.k;pick={};setCfg('types',S.cfg.types.filter(t=>t.k!==k),'Type removed. Old reports are kept.');adm('types')}
+if(x==='add'){readPage().fields.push({k:sk(),l:'',t:'text',req:false,o:[]});adm('pages')}
+if(x==='field'){readPage().fields.splice(+e.target.closest('.fr').dataset.i,1);adm('pages')}
+if(x==='page'){const k=pick.d.k;pick={};setCfg('forms',S.cfg.forms.filter(f=>f.k!==k),'Page removed. Its records are kept.');adm('pages')}};
+$('ad').onsubmit=async e=>{e.preventDefault();const c=S.cfg,v=i=>$(i).value.trim();
+if(at==='people')return person({do:'add',name:v('a-pn'),job:v('a-pj'),user:v('a-pu'),role:v('a-pr'),password:$('a-pp').value},'Person added.');
+if(at==='wards'){const b=lin('a-b'),o=lin('a-o').filter(x=>!b.includes(x));if(!b.length&&!o.length)return say('Add at least one ward or office.');setCfg('wards',[...b.map(n=>({n,b:true})),...o.map(n=>({n,b:false}))])}
+if(at==='devices'){const d=JSON.parse(JSON.stringify(c.devices)),a=lin('a-d').map(x=>{const i=x.indexOf(',');return i<0?x.replaceAll('|',' '):x.slice(0,i).trim()+'|'+x.slice(i+1).replaceAll('|',' ').trim()});(d[pick.w]||={})[pick.t]=a;setCfg('devices',d)}
+if(at==='types'){const i=lin('a-s');if(!i.length)return say('Add at least one thing that can be wrong.');const k=pick.k==='new'?sk():pick.k,t={k,n:v('a-n'),h:v('a-h'),l:v('a-l'),d:$('a-e').checked,items:lin('a-i'),issues:i};setCfg('types',pick.k==='new'?[...c.types,t]:c.types.map(x=>x.k===k?t:x));pick={k}}
+if(at==='gate'){const x={r:lin('a-r'),l:+$('a-m').value||0};if($('a-x'))x.x=lin('a-x');if(!x.r.length||(x.x&&!x.x.length))return say('Add at least one reason.');setCfg('gate',{...c.gate,[pick.g]:x})}
+if(at==='steps')setCfg('steps',{down:lin('a-down'),back:lin('a-back')});
+if(at==='names')setCfg('names',{app:v('a-app'),hospital:v('a-hos'),system:v('a-sys')||'the records system',idle:+$('a-idle').value||0});
+if(at==='pages'){const p=readPage();p.fields=p.fields.filter(x=>x.l);if(!p.fields.length){adm('pages');return say('Add at least one box with a name.')}if(p.fields.some(x=>x.t==='choice'&&!x.o.length))return say('Add the choices, separated by commas.');const n=p.k==='new';if(n)p.k=sk();setCfg('forms',n?[...c.forms,p]:c.forms.map(f=>f.k===p.k?p:f),n?'Page added to the side menu.':'Saved.');pick={k:p.k}}
+adm(at)};
+
+// ---------- Pages made by the Admin
+const curForm=()=>tab.startsWith('page-')&&S.cfg.forms.find(f=>'page-'+f.k===tab);let shown='';
+function drawPage(){const f=curForm();if(!f){shown='';return}const key=JSON.stringify(f);
+if(shown!==key){shown=key;$('p-name').textContent=f.n;$('p-q').value='';$('pf').innerHTML=f.fields.map(x=>{const id='pf-'+x.k,q=x.req?' required':'',l=`<label for="${id}">${esc(x.l)}${x.req?'':' <small>Optional</small>'}</label>`;return'<div>'+l+(x.t==='long'?`<textarea id="${id}" rows="3" maxlength="1000"${q}></textarea>`:x.t==='choice'||x.t==='yesno'?`<select id="${id}"${q}>${pickOne+opts(x.t==='yesno'?['Yes','No']:x.o)}</select>`:`<input id="${id}" type="${x.t}"${x.t==='number'?' step="any"':''} maxlength="200"${q}>`)+'</div>'}).join('')+'<p class="s">Do not write patient names or illnesses.</p><div><button class="b p" type="submit">Save</button></div>'}
+const q=norm($('p-q').value),l=S.r.filter(r=>r.f===f.k&&(!q||norm(Object.values(r.v).join(' ')+' '+r.by).includes(q))).sort((a,b)=>b.at-a.at).slice(0,200);
+const show=(x,v)=>x.t==='date'&&v?v.split('-').reverse().join('/'):v;
+$('p-list').innerHTML=l.length?`<table class="pv"><thead><tr><th>When</th>${f.fields.map(x=>`<th>${esc(x.l)}</th>`).join('')}<th>By</th><th></th></tr></thead><tbody>${l.map(r=>`<tr><td>${when(r.at)}</td>${f.fields.map(x=>`<td>${esc(show(x,r.v[x.k]||''))}</td>`).join('')}<td>${esc(r.by)}</td><td>${is('admin')?`<button class="b" type="button" data-rm="${esc(r.u)}">Delete</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<p>Nothing recorded yet.</p>'}
+$('pf').onsubmit=e=>{e.preventDefault();const f=curForm();if(!f)return;const v=Object.fromEntries(f.fields.map(x=>[x.k,$('pf-'+x.k).value.trim()]));act('Saved.',()=>S.r.push({id:Math.max(0,...S.r.map(x=>x.id))+1,f:f.k,at:Date.now(),by:me.name+(me.job?', '+me.job:''),v}));shown='';drawPage()};
+$('p-q').addEventListener('input',()=>drawPage());$('p-list').onclick=e=>{const u=e.target.dataset.rm;if(u)act('Record deleted.',()=>S.r=S.r.filter(x=>x.u!==u))};
+
 setInterval(()=>{if(S.d.on)$('dth').textContent='System is down: '+dur(Date.now()-S.d.on);drawGate();drawHome()},3e4);
+// ---------- Start
+applyCfg();setGate();try{const d=JSON.parse(localStorage.getItem(KG));if(d){$('gt-'+d.t).checked=true;setGate();GF.forEach(i=>{if(d[i])$(i).value=d[i]});setGate()}}catch{}
+setType();try{const d=JSON.parse(localStorage.getItem(KD));if(d){if($('ty-'+d.type))$('ty-'+d.type).checked=true;setType();$('u'+d.urg).checked=true;F.forEach(i=>{if(d[i])$(i).value=d[i]})}}catch{}
+draw();const h0=location.hash.slice(1);go(h0||'home');
+if(NET){$('sub').textContent='Connecting…';call('me').then(d=>d.me?enter(d.me):lock(!d.setup?'login':d.here?'setup':'wait')).catch(()=>lock('login','The main computer did not answer. Try again.'));setInterval(sync,4000)}
 }
 </script>
 </body>

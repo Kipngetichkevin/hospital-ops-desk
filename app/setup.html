@@ -6,15 +6,15 @@ label.o{display:grid;grid-template-columns:24px 1fr;gap:12px;background:var(--bg
 input[type=text]{font:inherit;color:inherit;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--l);border-radius:8px;background:var(--bg);margin-top:5px}
 button{font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border:1.5px solid var(--a);border-radius:8px;background:none;color:var(--a);cursor:pointer}button.p{background:var(--a);color:var(--on)}:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
 .x{margin-top:16px}.r{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.e{color:light-dark(#b8261b,#ff9587);font-weight:600;margin-top:12px}.c{background:var(--bg);border:1px solid var(--l);border-radius:12px;padding:16px;margin-top:20px;overflow-wrap:anywhere;user-select:text}.big{font-size:26px;font-weight:800;letter-spacing:2px}</style></head><body>
-<h1>How will this computer be used?</h1><p class="s">You can change this later in App, Settings.</p>
+<h1>How will this computer be used?</h1><p class="s">You can change this later in App, This computer.</p>
 <form id="f">
 <label class="o"><input type="radio" name="mode" value="alone"><span><b>Only this computer</b><br><span class="s">Good for trying the system.</span></span></label>
 <label class="o"><input type="radio" name="mode" value="share"><span><b>Main computer</b><br><span class="s">Keeps the records. Other computers connect to it over the hospital network. Choose this on one computer only.</span></span></label>
 <label class="o"><input type="radio" name="mode" value="join"><span><b>Connect to the main computer</b><br><span class="s">For the wards, the gate and other offices.</span></span></label>
-<div class="x" id="join" hidden><label for="addr"><b>Address of the main computer</b></label><input type="text" id="addr" placeholder="For example: 192.168.1.20" spellcheck="false"><p class="s">Next you will be asked for its access code.</p></div>
+<div class="x" id="join" hidden><label for="addr"><b>Address of the main computer</b></label><input type="text" id="addr" placeholder="For example: 192.168.1.20" spellcheck="false"><p class="s">Next, each person signs in with the username the Admin gave them.</p></div>
 <div class="x" id="share" hidden><label style="display:flex;gap:10px"><input type="checkbox" id="auto"> <span>Start when Windows starts</span></label><p class="s">If Windows Firewall asks, allow private networks only. Ask the ICT office first.</p></div>
 <p class="e" id="err" role="alert"></p>
 <div class="r"><button class="p" type="submit">Save and open</button></div></form>
-<div class="c" id="info" hidden><p><b>Give this to the other computers</b></p><p id="where"></p><p class="s" style="margin-top:8px">Access code</p><p class="big" id="code"></p></div>
+<div class="c" id="info" hidden><p><b>Address for the other computers</b></p><p id="where"></p><p class="s" style="margin-top:8px">Each person needs their own username. Add them in the app, under Settings, People.</p></div>
 <div class="c" id="rec" hidden><b>Records on this computer</b><p class="s" id="dir"></p><div class="r"><button type="button" id="bk">Save a backup copy</button><button type="button" id="fo">Open the folder</button></div><p class="s" id="bm" role="status" style="margin-top:10px"></p></div>
 <script src="setup.js"></script></body></html>

@@ -49,7 +49,7 @@ async function run() {
   if (config.mode === 'share' && !tray) {
     tray = new Tray(path.join(__dirname, 'icon.png'));
     tray.setToolTip(NAME + ' is running');
-    tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Open', click: show }, { label: 'Settings', click: openSetup }, { type: 'separator' }, { label: 'Stop and close', click: () => app.quit() }]));
+    tray.setContextMenu(Menu.buildFromTemplate([{ label: 'Open', click: show }, { label: 'This computer', click: openSetup }, { type: 'separator' }, { label: 'Stop and close', click: () => app.quit() }]));
     tray.on('click', show);
   } else if (config.mode !== 'share' && tray) { tray.destroy(); tray = null; }
 }
@@ -85,7 +85,7 @@ function openMain(hidden) {
 }
 function openSetup() {
   if (setup) return setup.focus();
-  setup = new BrowserWindow({ width: 620, height: 760, minWidth: 420, title: NAME + ' settings', backgroundColor: '#eaf0ef', icon: path.join(__dirname, 'icon.png'), parent: win?.isVisible() ? win : undefined,
+  setup = new BrowserWindow({ width: 620, height: 760, minWidth: 420, title: NAME + ': this computer', backgroundColor: '#eaf0ef', icon: path.join(__dirname, 'icon.png'), parent: win?.isVisible() ? win : undefined,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false } });
   setup.setMenu(null);
   lockDown(setup, () => false);
@@ -95,7 +95,7 @@ function openSetup() {
 function saveConfig() { fs.writeFileSync(configFile + '.tmp', JSON.stringify(config, null, 2)); fs.renameSync(configFile + '.tmp', configFile); }
 const only = fn => (e, ...a) => { if (!e.senderFrame || e.senderFrame.url.split('#')[0] !== SETUP_URL) throw new Error('Not allowed'); return fn(...a); };
 
-ipcMain.handle('settings:get', only(() => ({ mode: config.mode || '', address: config.address || '', autostart: config.autostart ?? true, folder: recordsDir(), addresses: server ? server.addresses() : [], code: server ? server.code : '' })));
+ipcMain.handle('settings:get', only(() => ({ mode: config.mode || '', address: config.address || '', autostart: config.autostart ?? true, folder: recordsDir(), addresses: server ? server.addresses() : [] })));
 ipcMain.handle('settings:save', only(async v => {
   if (!['alone', 'share', 'join'].includes(v?.mode)) return { error: 'Choose how this computer will be used.' };
   const next = { ...config, mode: v.mode, autostart: v.mode === 'share' && !!v.autostart };
@@ -106,7 +106,7 @@ ipcMain.handle('settings:save', only(async v => {
   const old = config; config = next;
   try { await run(); } catch (e) { config = old; if (old.mode) await run().catch(() => {}); return { error: e.message }; }
   saveConfig(); openMain(false);
-  return { ok: true, mode: config.mode, addresses: server ? server.addresses() : [], code: server ? server.code : '' };
+  return { ok: true, mode: config.mode, addresses: server ? server.addresses() : [] };
 }));
 ipcMain.handle('settings:folder', only(() => { fs.mkdirSync(recordsDir(), { recursive: true }); return shell.openPath(recordsDir()); }));
 ipcMain.handle('settings:backup', only(async () => {
@@ -131,13 +131,8 @@ else {
   app.whenReady().then(async () => {
     app.setAppUserModelId('ke.hospitalopsdesk.app');
     session.defaultSession.setPermissionRequestHandler((w, p, done) => done(p === 'clipboard-sanitized-write'));
-    // On the main computer the app gives the access code itself, so staff there are not asked for it.
-    session.defaultSession.webRequest.onBeforeSendHeaders({ urls: [LOCAL + '/api/*'] }, (d, done) => {
-      if (server && server.code) d.requestHeaders['X-Code'] = server.code;
-      done({ requestHeaders: d.requestHeaders });
-    });
     Menu.setApplicationMenu(Menu.buildFromTemplate([
-      { label: 'App', submenu: [{ label: 'Settings', accelerator: 'Ctrl+,', click: openSetup }, { type: 'separator' }, { label: 'Stop and close', click: () => app.quit() }] },
+      { label: 'App', submenu: [{ label: 'This computer', accelerator: 'Ctrl+,', click: openSetup }, { type: 'separator' }, { label: 'Stop and close', click: () => app.quit() }] },
       { label: 'Edit', submenu: [{ role: 'undo' }, { role: 'cut' }, { role: 'copy' }, { role: 'paste' }, { role: 'selectAll' }] },
       { label: 'View', submenu: [{ label: 'Reload', accelerator: 'F5', click: () => win?.loadURL(address()) }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'resetZoom' }, { role: 'togglefullscreen' }] }
     ]));

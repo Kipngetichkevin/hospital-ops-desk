@@ -1,7 +1,7 @@
 'use strict';
 const $ = i => document.getElementById(i), mode = () => document.querySelector('[name=mode]:checked')?.value;
 const parts = () => { $('join').hidden = mode() !== 'join'; $('share').hidden = mode() !== 'share'; };
-function info(v) { $('info').hidden = !v.code; $('where').textContent = v.addresses.join('  or  ') || 'This computer is not on a network yet.'; $('code').textContent = v.code; $('rec').hidden = !v.mode || v.mode === 'join'; }
+function info(v) { $('info').hidden = v.mode !== 'share'; $('where').textContent = v.addresses.join('  or  ') || 'This computer is not on a network yet.'; $('rec').hidden = !v.mode || v.mode === 'join'; }
 document.querySelectorAll('[name=mode]').forEach(r => r.onchange = parts);
 desk.get().then(v => { if (v.mode) document.querySelector('[value=' + v.mode + ']').checked = true; $('addr').value = v.address; $('auto').checked = v.autostart; $('dir').textContent = v.folder; parts(); info(v); });
 $('f').onsubmit = async e => {
